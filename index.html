@@ -86,7 +86,8 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
     <div class="rank"><svg id="rkIcon" viewBox="0 0 24 24" shape-rendering="crispEdges"></svg><div><span data-t="yourRank">Tu rango</span><b id="rkName">Aprendiz</b><small id="rkNext"></small></div></div>
   </div>
   <section class="week panel">
-    <h3 id="wkName">Tesoro de la semana</h3>
+    <h3 id="wkName">Pergamino de la semana</h3>
+    <div class="scroll" id="wkScroll"></div>
     <div class="pieces" id="wkPieces"></div>
     <p id="wkInfo"></p>
   </section>
@@ -120,9 +121,18 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
     <button id="btnDaily"><div><b id="mDailyT">Preguntas de la lectura</b><span id="mDailyD">Opción múltiple de la lectura de la semana</span></div></button>
     <button id="btnBook"><div><b data-t="byBook">Por libro</b><span data-t="byBookD">Joyas de cualquier libro, aunque no lo hayas leído</span></div></button>
     <button id="btnWeek"><div><b data-t="byWeek">Por semana</b><span data-t="byWeekD">Opción múltiple de una semana del plan</span></div></button>
+    <button id="btnScrolls"><div><b data-t="myScrolls">Mis pergaminos</b><span data-t="myScrollsD">Los versículos que vas desenterrando cada semana</span></div></button>
     <button id="btnReplay" hidden><div><b data-t="replayT">Práctica</b><span data-t="replay">Volver a jugar (práctica)</span></div></button>
   </div>
   <button class="back" data-home data-t="back">← Volver</button>
+</section>
+
+<!-- ============ MIS PERGAMINOS ============ -->
+<section id="scrolls" class="wrap" hidden>
+  <h2 class="scrH" data-t="myScrolls">Mis pergaminos</h2>
+  <p class="scrSub" data-t="scrollsSub">Cada semana se desentierra un versículo de la lectura. Cada día que logras 5 aciertos o más destapas un pedazo.</p>
+  <div id="scrList"></div>
+  <button class="back" data-menu data-t="back">← Volver</button>
 </section>
 
 <!-- ============ ELEGIR LIBRO / SEMANA ============ -->
@@ -309,6 +319,7 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
     <div class="grid" id="rGrid"></div>
     <div class="legend end" id="rLegend" hidden></div>
     <p class="piece" id="rPiece"></p>
+    <div class="scroll" id="rScroll" hidden></div>
     <div class="gems" id="rGems" aria-label="Piedras por capa"></div>
     <div class="share">
       <button id="btnCopy" data-t="copy">Copiar resultado</button>
@@ -435,6 +446,21 @@ header h1,.verse,.brand{text-shadow:2px 2px 0 #000}
 .foot .note{margin:0}
 .foot details.pastor{margin:6px 0 0}
 #home .hero{margin-top:16px}
+.scroll{position:relative;background:#efe0bb;color:#2a1a10;margin:12px 4px 8px;padding:14px 16px 12px;font:22px/1.15 var(--vt);box-shadow:0 -4px 0 0 #c9a56a,0 4px 0 0 #c9a56a,-4px 0 0 0 #c9a56a,4px 0 0 0 #c9a56a,8px 8px 0 0 rgba(0,0,0,.35)}
+.scroll::before,.scroll::after{content:"";position:absolute;left:-8px;right:-8px;height:8px;background:#a8622b;box-shadow:inset 0 -3px 0 #6b4a2b}
+.scroll::before{top:-10px}.scroll::after{bottom:-10px}
+.scroll .ch{transition:background .3s}
+.scroll .hid{color:transparent;background:repeating-linear-gradient(90deg,#8a5a33 0 6px,#7a5233 6px 9px);border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone;user-select:none}
+.scroll .new{background:#ffd76a;animation:newch 1.2s steps(4) 2}
+@keyframes newch{50%{background:#fff3c4}}
+.scroll .ref{display:block;margin-top:8px;font:9px/1.5 var(--px);color:#8a4f22}
+.scroll .ref.lock{color:#a08a68}
+.scrH{font-size:15px;line-height:1.5;color:var(--gold2);text-align:center;margin:18px 0 6px;text-shadow:3px 3px 0 #000}
+.scrSub{text-align:center;color:var(--sand);text-shadow:2px 2px 0 #000;margin:0 0 16px;font-size:19px}
+.scrItem{background:rgba(29,18,11,.92);padding:12px 12px 16px;margin:0 0 18px}
+.scrItem h3{font:10px/1.5 var(--px);color:var(--gold2);margin:0 0 4px}
+.scrItem small{display:block;color:var(--mut);font-size:17px}
+#rScroll{text-align:left;margin:16px 4px 12px}
 .herodig .fa{animation:fa .5s steps(1) infinite}.herodig .fb2{animation:fb2 .5s steps(1) infinite}
 #rkIcon .fb2,.lvl svg .fb2{display:none}
 .gemshow b{font:13px var(--px);line-height:1.6}
@@ -446,6 +472,7 @@ header h1,.verse,.brand{text-shadow:2px 2px 0 #000}
 <script src="joyas.js"></script>
 <script src="preguntas_en.js"></script>
 <script src="joyas_en.js"></script>
+<script src="pergaminos.js"></script>
 <script>
 {
 const START = "2027-01-01";
@@ -516,6 +543,23 @@ const TIER_EN = ["No valid answer","Common","Uncommon","Rare","Very rare","Hidde
 const tierName = t => isEN() ? TIER_EN[t] : TIER[t];
 const TESOROS_EN = ["Olive leaf","Bethel ladder","Coat of many colours","Ark of bulrushes","Pot of manna","Tables of stone","Breastplate of twelve stones","Golden candlestick","Aaron's rod","Brasen serpent","Scarlet cord","Trumpet of Jericho","David's sling","David's harp","Solomon's temple","Elijah's mantle"];
 const tesoro = w => isEN() ? TESOROS_EN[w % TESOROS_EN.length] : TESOROS[w % TESOROS.length];
+/* ---------- Pergamino de la semana ---------- */
+const PG = window.PERGAMINOS || [];
+const scrollOf = w => PG[Math.min(w, PG.length - 1)];
+function piecesOf(w) { if (practice && !S.unlock) return 0; let n = 0; for (let i = 0; i < 7; i++) if (goodDay(addDays(START, w * 7 + i))) n++; return n; }
+function chunks(text) { const ws = text.split(/\s+/), out = []; for (let i = 0; i < 7; i++) out.push(ws.slice(Math.round(i * ws.length / 7), Math.round((i + 1) * ws.length / 7)).join(" ")); return out.filter(Boolean).length === 7 ? out : out.map((c, i) => c || "·"); }
+function scrollHTML(w, got, fresh) {
+  const v = scrollOf(w); if (!v) return "";
+  const c = chunks(isEN() ? v.en : v.es), all = got >= 7;
+  return c.map((t, i) => '<span class="ch ' + (i < got ? (fresh && i === got - 1 ? "new" : "") : "hid") + '">' + esc(t) + "</span>").join(" ") +
+    '<span class="ref' + (all ? "" : " lock") + '">' + esc(bookName(v.b) + " " + v.ref) + (all ? " ✓" : " · " + got + "/7") + "</span>";
+}
+function renderScrolls() {
+  const cw = Math.floor(curIdx() / 7), last = S.unlock ? PG.length - 1 : Math.min(cw, PG.length - 1);
+  let h = "";
+  for (let w = last; w >= 0; w--) { const got = piecesOf(w); h += '<div class="scrItem"><h3>' + T("Semana ", "Week ") + (w + 1) + "</h3><small>" + esc(refOf(w * 7) + T(" a ", " to ") + refOf(Math.min(w * 7 + 6, PLAN.length - 1))) + '</small><div class="scroll">' + scrollHTML(w, S.unlock ? 7 : got) + "</div></div>"; }
+  $("scrList").innerHTML = h;
+}
 const DIFF = { es: ["", "Superficie", "Profunda", "Muy profunda"], en: ["", "Surface", "Deep", "Very deep"] };
 /* Pregunta de opción múltiple en el idioma elegido: [pregunta, correcta, incorrectas...] */
 const qT = i => isEN() && QE[i] ? QE[i] : Q[i].slice(2);
@@ -534,7 +578,7 @@ const D = {
   leader: ["Opciones para el líder", "Leader options"], unlock: ["Desbloquear todas las preguntas (para revisar el juego)", "Unlock all questions (to review the game)"],
   back: ["← Volver", "← Back"], ph: ["Escribe tu respuesta", "Type your answer"], send: ["Responder", "Answer"], pass: ["No sé", "Skip"],
   trynote: ["Si tu respuesta no vale, puedes intentar otra mientras corre el tiempo. Puedes responder en español o en inglés.", "If your answer isn't valid, you can try another while time runs. You can answer in English or Spanish."],
-  quit: ["Salir", "Quit"], start: ["▶ Empieza a excavar", "▶ Start digging"], chooseDig: ["Elige tu excavación", "Choose your dig"], replayT: ["Práctica", "Practice"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
+  quit: ["Salir", "Quit"], start: ["▶ Empieza a excavar", "▶ Start digging"], myScrolls: ["Mis pergaminos", "My scrolls"], myScrollsD: ["Los versículos que vas desenterrando cada semana", "The verses you uncover each week"], scrollsSub: ["Cada semana se desentierra un versículo de la lectura. Cada día que logras 5 aciertos o más destapas un pedazo.", "Each week you dig up a verse from the reading. Each day you get 5 or more right, you uncover a piece."], chooseDig: ["Elige tu excavación", "Choose your dig"], replayT: ["Práctica", "Practice"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
 };
 function applyLang() {
   document.documentElement.lang = isEN() ? "en" : "es";
@@ -621,12 +665,13 @@ function renderHome() {
   $("btnReplay").hidden = !(S.played[today] || S.joyas[today]);
   const wk = Math.floor(ci / 7);
   const ws = practice ? null : addDays(START, wk * 7);
-  $("wkName").textContent = T("Tesoro de la semana: ", "Treasure of the week: ") + tesoro(wk);
+  $("wkName").textContent = T("Pergamino de la semana", "Scroll of the week");
   let got = 0, html = "";
   for (let i = 0; i < 7; i++) { const d = ws ? addDays(ws, i) : null; const on = d && goodDay(d); if (on) got++; html += '<i class="' + (on ? "on" : "") + '"></i>'; }
   $("wkPieces").innerHTML = html;
-  const how = T("Ganas una pieza cada día que logres 5 o más aciertos en cualquiera de los dos juegos.", "You win a piece each day you get 5 or more right in either game.");
-  $("wkInfo").textContent = practice ? T("Las piezas se empiezan a ganar el 1 de enero. ", "Pieces can be won starting January 1. ") + how : got + T(" de 7 piezas. ", " of 7 pieces. ") + how;
+  $("wkScroll").innerHTML = scrollHTML(wk, got);
+  const how = T("Cada día que logres 5 aciertos o más en cualquiera de los dos juegos, destapas un pedazo del versículo.", "Each day you get 5 or more right in either game, you uncover a piece of the verse.");
+  $("wkInfo").textContent = practice ? T("Los pedazos se empiezan a desenterrar el 1 de enero. ", "Pieces can be uncovered starting January 1. ") + how : got + T(" de 7 pedazos. ", " of 7 pieces. ") + how;
   const jb = joyaBooks().filter(b => b !== "Toda la Biblia").map(bookName).join(", ");
   $("bankNote").textContent = T("Preguntas de la lectura disponibles hasta " + refOf(lastQDay) + ". Joyas escondidas de " + jb + " y de toda la Biblia. Se irán agregando más.", "Reading questions available through " + refOf(lastQDay) + ". Hidden gems from " + jb + " and the whole Bible. More will be added.");
   $("unlockAll").checked = !!S.unlock;
@@ -869,7 +914,7 @@ function levelUp(r) {
 
 /* ---------- Juego ---------- */
 let G = null, tick = null, typedLast = "";
-function show(id) { if (id !== "game") stopMusic(); ["home", "menu", "pick", "game", "end"].forEach(s => $(s).hidden = s !== id); document.body.classList.toggle("dim", id === "game" || id === "end"); window.scrollTo(0, 0); snap(); }
+function show(id) { if (id !== "game") stopMusic(); ["home", "menu", "scrolls", "pick", "game", "end"].forEach(s => $(s).hidden = s !== id); document.body.classList.toggle("dim", id === "game" || id === "end"); window.scrollTo(0, 0); snap(); }
 function start(type, qs, label, saveKey) {
   if (!qs.length) return;
   G = { type, label, saveKey, qs, i: 0, m: 0, res: [], picks: [], hits: [], seed: JSON.stringify(label) + Date.now() };
@@ -996,7 +1041,15 @@ function showResult(R) {
   if (R.fresh) { bgmDuck(5000); setTimeout(() => resultMusic(li, any), 150); }
   $("rGemFill").setAttribute("fill", L[4]);
   $("rHead").textContent = any ? T("¡Encontraste " + L[5] + " " + L[3].toLowerCase() + "!", "You found " + LAYER_EN[li][2] + " " + LAYER_EN[li][1].toLowerCase() + "!") : T("No encontraste ninguna piedra", "You found no stone");
-  $("rPiece").textContent = found ? T("También ganaste una pieza del tesoro de la semana.", "You also won a piece of this week's treasure.") : "";
+  const lb = R.label && typeof R.label === "object" ? R.label : null, isDaily = lb && (lb.k === "joya" || lb.k === "mc") && !lb.p && lb.d;
+  let pieceMsg = "", showScroll = false;
+  if (isDaily) {
+    const w = Math.floor(diff(START, lb.d) / 7), other = lb.k === "joya" ? S.played[lb.d] : S.joyas[lb.d];
+    const already = other && validN(other) >= 5;
+    if (found && !already) { pieceMsg = T("¡Desenterraste un pedazo del pergamino de la semana!", "You uncovered a piece of this week's scroll!"); showScroll = true; $("rScroll").innerHTML = scrollHTML(w, piecesOf(w), true); }
+    else if (found) pieceMsg = T("Ya habías desenterrado el pedazo de hoy.", "You already uncovered today's piece.");
+  }
+  $("rPiece").textContent = pieceMsg; $("rScroll").hidden = !showScroll;
   $("rGems").innerHTML = LAYERS.map((l, k) => '<div class="' + (any && k <= li ? "on" : "") + (any && k === li ? " now" : "") + '"><svg viewBox="0 0 100 80"><path d="M25 4h50l21 22-46 50L4 26z" fill="' + l[4] + '" stroke="rgba(0,0,0,.3)" stroke-width="3"/><path d="M4 26h92" stroke="rgba(255,255,255,.6)" stroke-width="4"/></svg>' + gemName(k) + "</div>").join("");
   const pts = res.reduce((s, x) => s + PTS[x], 0);
   $("rSub").textContent = joya
@@ -1046,6 +1099,7 @@ function pickWeek() {
 /* Cambiar de idioma en cualquier pantalla */
 function setLang(l) {
   S.lang = l; save(); applyLang(); renderHome(); paintSnd();
+  if (!$("scrolls").hidden) renderScrolls();
   if (!$("pick").hidden && G && G.kind === "pick") { G.mode === "week" ? pickWeek() : pickBook(); }
   else if (!$("end").hidden && G && G.kind === "end") { const keep = $("end").scrollTop; showResult(Object.assign({}, G, { fresh: false })); }
   else if (!$("game").hidden && G && G.qs) {
@@ -1081,6 +1135,7 @@ $("btnDaily").onclick = () => {
 $("btnReplay").onclick = () => { const r = rng(String(Date.now())); if (r() < .5) start("joya", joyaDaily(String(Date.now())), { k: "pj" }, null); else start("mc", dailySet(String(Date.now())), { k: "pm" }, null); };
 $("btnStart").onclick = () => { renderHome(); G = { kind: "menu" }; show("menu"); try { $("btnJoya").focus({ preventScroll: true }); } catch (e) {} };
 $("btnBook").onclick = pickBook;
+$("btnScrolls").onclick = () => { renderScrolls(); G = { kind: "scrolls" }; show("scrolls"); };
 $("btnWeek").onclick = pickWeek;
 $("pkList").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
