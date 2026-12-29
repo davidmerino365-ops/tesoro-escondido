@@ -76,7 +76,7 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
     <h2 id="tdRef">Génesis 1–3</h2>
     <button class="start" id="btnStart"><span class="blinkTxt" data-t="start">▶ Empieza A Excavar</span></button>
     <p id="tdInfo">Siete preguntas · 25 segundos cada una</p>
-    <div class="hlinks"><button class="howb" id="btnHow" data-t="howBtn">¿Cómo Se Juega?</button><button class="howb" id="btnScrolls2" data-t="myScrolls">Mis Pergaminos</button><button class="howb" id="btnMore" data-t="moreModes">Más Modos</button></div>
+    <div class="hlinks"><button class="howb" id="btnHow" data-t="howBtn">¿Cómo Se Juega?</button><button class="howb" id="btnScrolls2" data-t="myScrolls">Mis Pergaminos</button></div>
   </section>
   <div class="hero panel">
     <div class="stats">
@@ -116,11 +116,11 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 .mlist button.main::before{color:var(--ink)}
 </style>
 <section id="menu" class="wrap" hidden>
-  <h2 data-t="chooseDig">Más Modos</h2>
-  <p class="msub" data-t="moreSub">Para practicar cuando quieras. La excavación del día está en el inicio.</p>
+  <h2 data-t="chooseDig">Elige Tu Modo</h2>
   <div class="mlist">
-    <button class="main sel" id="btnJoya" hidden><div><b id="mJoyaT">Joyas del día</b><span data-t="hint">Muchas respuestas son correctas. Las menos conocidas valen más.</span></div></button>
-    <button id="btnDaily" hidden><div><b id="mDailyT">Preguntas de la lectura</b><span id="mDailyD">Opción múltiple de la lectura de la semana</span></div></button>
+    <button class="main sel" id="btnDaily"><div><b id="mDailyT">📖 Modo fácil</b><span id="mDailyD">Opción múltiple de la lectura de la semana</span></div></button>
+    <button class="main" id="btnJoya"><div><b id="mJoyaT">💎 Modo joyas</b><span data-t="hint">Muchas respuestas son correctas. Las menos conocidas valen más.</span></div></button>
+    <h3 class="mhead" data-t="practiceH">Para practicar</h3>
     <button id="btnBook"><div><b data-t="byBook">Por libro</b><span data-t="byBookD">Joyas de cualquier libro, aunque no lo hayas leído</span></div></button>
     <button id="btnWeek"><div><b data-t="byWeek">Por semana</b><span data-t="byWeekD">Opción múltiple de una semana del plan</span></div></button>
     <button id="btnScrolls"><div><b data-t="myScrolls">Mis pergaminos</b><span data-t="myScrollsD">Los versículos que vas desenterrando cada semana</span></div></button>
@@ -455,6 +455,7 @@ header h1,.verse,.brand{text-shadow:2px 2px 0 #000}
 #home .start{width:auto;min-height:54px;display:block;margin:4px auto 12px;padding:0 22px;font-size:12px}
 .hlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
 .hlinks .howb{margin:6px 0 0;font-size:9px}
+.mhead{font:10px/1.5 var(--px);color:var(--gold2);text-align:center;margin:10px 0 0;text-shadow:2px 2px 0 #000}
 .msub{text-align:center;font-size:18px;color:var(--sand);margin:-6px 0 14px;text-shadow:2px 2px 0 #000}
 .pxNiko{image-rendering:pixelated;transform-box:fill-box;transform-origin:50% 100%;animation:pxdig 1.6s steps(1) infinite}
 @keyframes pxdig{0%{transform:rotate(0)}50%{transform:rotate(-6deg)}62%{transform:rotate(3deg)}75%{transform:rotate(0)}}
@@ -690,16 +691,16 @@ const tierName = t => isEN() ? TIER_EN[t] : TIER[t];
 const TESOROS_EN = ["Olive leaf","Bethel ladder","Coat of many colours","Ark of bulrushes","Pot of manna","Tables of stone","Breastplate of twelve stones","Golden candlestick","Aaron's rod","Brasen serpent","Scarlet cord","Trumpet of Jericho","David's sling","David's harp","Solomon's temple","Elijah's mantle"];
 const tesoro = w => isEN() ? TESOROS_EN[w % TESOROS_EN.length] : TESOROS[w % TESOROS.length];
 const HOW = {
-  es: { t: "Un solo juego: la excavación del día", p: "Cada día presionas «Empieza A Excavar» y contestas 7 preguntas sobre la Biblia, una por una, con 25 segundos para cada una. Cada respuesta correcta hace que Niko cave más profundo.",
-    k: "Dentro de esas 7 preguntas vienen dos tipos:", q: [["📖", "Escoge la respuesta", "Cuatro opciones sobre la lectura de la semana. Mientras más rápido contestes, más metros cavas."], ["💎", "Escribe una respuesta", "Preguntas con muchas respuestas correctas, como «Nombra un hijo de Jacob». Escribe una. Las que casi nadie recuerda valen más."]],
-    w: [["🏆", "Al terminar", "Te llevas la piedra de la capa más profunda que alcanzaste, del jaspe al diamante. Si aciertas 5 o más, destapas un pedazo del versículo de la semana."], ["➕", "Opcional", "«Más Modos» es solo para practicar por libro o por semana. Puedes responder en español o en inglés."]] },
-  en: { t: "One game: the daily dig", p: "Each day you press “Start Digging” and answer 7 Bible questions, one at a time, with 25 seconds for each. Every right answer makes Niko dig deeper.",
-    k: "Those 7 questions come in two kinds:", q: [["📖", "Pick the answer", "Four options about this week's reading. The faster you answer, the deeper you dig."], ["💎", "Type an answer", "Questions with many correct answers, like “Name a son of Jacob.” Type one. Answers few people remember are worth more."]],
-    w: [["🏆", "When you finish", "You keep the stone from the deepest layer you reached, from jasper to diamond. If you get 5 or more right, you uncover a piece of this week's verse."], ["➕", "Optional", "“More Modes” is only for practicing by book or by week. You can answer in English or Spanish."]] }
+  es: { t: "Dos modos de juego", p: "Presiona «Empieza A Excavar» y escoge un modo. En los dos contestas 7 preguntas sobre la Biblia, con 25 segundos para cada una, y cada respuesta correcta hace que Niko cave más profundo. Puedes jugar los dos cada día.",
+    k: "", q: [["📖", "Modo fácil · opción múltiple", "Cada pregunta trae cuatro opciones sobre la lectura de la semana. Escoge la correcta. Mientras más rápido contestes, más metros cavas."], ["💎", "Modo joyas · respuestas raras", "Cada pregunta tiene muchas respuestas correctas, por ejemplo «Nombra un hijo de Jacob». Escribe una. Mientras menos gente la recuerde, más puntos vale: Común 10 · Poco común 25 · Rara 50 · Muy rara 75 · Joya escondida 100. Si lo que escribiste no vale, intenta otra mientras corre el tiempo."]],
+    w: [["🏆", "Al terminar", "Te llevas la piedra de la capa más profunda que alcanzaste, del jaspe al diamante. Si aciertas 5 o más en cualquiera de los dos modos, destapas un pedazo del versículo de la semana (uno por día)."], ["➕", "Para practicar", "En el mismo menú puedes practicar por libro o por semana. Puedes responder en español o en inglés."]] },
+  en: { t: "Two game modes", p: "Press “Start Digging” and choose a mode. In both you answer 7 Bible questions, with 25 seconds for each, and every right answer makes Niko dig deeper. You can play both every day.",
+    k: "", q: [["📖", "Easy mode · multiple choice", "Each question has four options about this week's reading. Pick the right one. The faster you answer, the deeper you dig."], ["💎", "Gems mode · rare answers", "Each question has many correct answers, like “Name a son of Jacob.” Type one. The fewer people remember it, the more points it's worth: Common 10 · Uncommon 25 · Rare 50 · Very rare 75 · Hidden gem 100. If yours isn't valid, try another while time runs."]],
+    w: [["🏆", "When you finish", "You keep the stone from the deepest layer you reached, from jasper to diamond. If you get 5 or more right in either mode, you uncover a piece of this week's verse (one per day)."], ["➕", "To practice", "In the same menu you can practice by book or by week. You can answer in English or Spanish."]] }
 };
 function renderHow() {
   const h = HOW[isEN() ? "en" : "es"];
-  $("howList").innerHTML = '<li class="howMain"><i>⛏</i><div><b>' + esc(h.t) + "</b>" + esc(h.p) + '<p class="howK">' + esc(h.k) + "</p>" +
+  $("howList").innerHTML = '<li class="howMain"><i>⛏</i><div><b>' + esc(h.t) + "</b>" + esc(h.p) + (h.k ? '<p class="howK">' + esc(h.k) + "</p>" : "") +
     h.q.map(x => '<div class="howQ"><span>' + x[0] + "</span><div><em>" + esc(x[1]) + "</em>" + esc(x[2]) + "</div></div>").join("") + "</div></li>" +
     h.w.map(x => "<li><i>" + x[0] + "</i><div><b>" + esc(x[1]) + "</b>" + esc(x[2]) + "</div></li>").join("");
 }
@@ -731,14 +732,14 @@ const D = {
   verse: ["«Si como a la plata la buscares, y la escudriñares como a tesoros, entonces entenderás el temor de Jehová.» Proverbios 2:4-5", "“If thou seekest her as silver, and searchest for her as for hid treasures; then shalt thou understand the fear of the LORD.” Proverbs 2:4-5"],
   stM: ["metros excavados", "meters dug"], stS: ["días seguidos", "day streak"], stT: ["tesoros", "treasures"],
   yourRank: ["Tu rango", "Your rank"], press: ["▶ Presiona para jugar", "▶ Press to play"],
-  hint: ["Muchas respuestas son correctas. Las menos conocidas valen más.", "Many answers are correct. The less known ones are worth more."],
+  hint: ["Escribe tu respuesta. Hay muchas correctas y las menos conocidas valen más puntos.", "Type your answer. Many are correct, and the less known ones score more."],
   replay: ["Volver a jugar (práctica)", "Play again (practice)"],
   byBook: ["Por libro", "By book"], byBookD: ["Joyas de cualquier libro, aunque no lo hayas leído", "Gems from any book, even if you haven't read it"],
   byWeek: ["Por semana", "By week"], byWeekD: ["Opción múltiple de una semana del plan", "Multiple choice from one week of the plan"],
   leader: ["Opciones para el líder", "Leader options"], unlock: ["Desbloquear todas las preguntas (para revisar el juego)", "Unlock all questions (to review the game)"],
   back: ["← Volver", "← Back"], ph: ["Escribe tu respuesta", "Type your answer"], send: ["Responder", "Answer"], pass: ["No sé", "Skip"],
   trynote: ["Si tu respuesta no vale, puedes intentar otra mientras corre el tiempo. Puedes responder en español o en inglés.", "If your answer isn't valid, you can try another while time runs. You can answer in English or Spanish."],
-  quit: ["Salir", "Quit"], start: ["▶ Empieza A Excavar", "▶ Start Digging"], myScrolls: ["Mis Pergaminos", "My Scrolls"], howBtn: ["¿Cómo Se Juega?", "How To Play?"], howTitle: ["¿Cómo Se Juega?", "How To Play?"], moreModes: ["Más Modos", "More Modes"], myScrollsD: ["Los versículos que vas desenterrando cada semana", "The verses you uncover each week"], scrollsSub: ["Cada semana se desentierra un versículo sobre una de nuestras creencias. Cada día que logras 5 aciertos o más destapas un pedazo.", "Each week you dig up a verse about one of our beliefs. Each day you get 5 or more right, you uncover a piece."], chooseDig: ["Más Modos", "More Modes"], moreSub: ["Para practicar cuando quieras. La excavación del día está en el inicio.", "To practice anytime. The daily dig is on the start screen."], replayT: ["Práctica", "Practice"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
+  quit: ["Salir", "Quit"], start: ["▶ Empieza A Excavar", "▶ Start Digging"], myScrolls: ["Mis Pergaminos", "My Scrolls"], howBtn: ["¿Cómo Se Juega?", "How To Play?"], howTitle: ["¿Cómo Se Juega?", "How To Play?"], moreModes: ["Más Modos", "More Modes"], myScrollsD: ["Los versículos que vas desenterrando cada semana", "The verses you uncover each week"], scrollsSub: ["Cada semana se desentierra un versículo sobre una de nuestras creencias. Cada día que logras 5 aciertos o más destapas un pedazo.", "Each week you dig up a verse about one of our beliefs. Each day you get 5 or more right, you uncover a piece."], chooseDig: ["Elige Tu Modo", "Choose Your Mode"], practiceH: ["Para practicar", "To practice"], replayT: ["Práctica", "Practice"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
 };
 function applyLang() {
   document.documentElement.lang = isEN() ? "en" : "es";
@@ -828,10 +829,10 @@ function renderHome() {
   } else {
     $("tdLabel").textContent = T("Lectura de hoy · día ", "Today's reading · day ") + (ci + 1) + " · " + fecha(today);
     $("tdRef").textContent = refOf(ci);
-    $("tdInfo").textContent = (S.mix[today] ? T("Ya excavaste hoy. Toca el botón para ver tu resultado.", "You already dug today. Tap the button to see your result.") : T("Siete preguntas · 25 segundos cada una", "Seven questions · 25 seconds each"));
+    $("tdInfo").textContent = T("Dos modos de juego · 7 preguntas cada uno", "Two game modes · 7 questions each");
   }
-  $("mJoyaT").textContent = S.joyas[today] ? T("Ver mis joyas de hoy", "See today's gems") : T("Joyas del día", "Daily gems");
-  $("mDailyT").textContent = S.played[today] ? T("Ver mis preguntas de hoy", "See today's questions") : T("Preguntas de la lectura", "Reading questions");
+  $("mJoyaT").textContent = "💎 " + (S.joyas[today] ? T("Modo joyas · ver mi resultado de hoy", "Gems mode · see today's result") : T("Modo joyas", "Gems mode"));
+  $("mDailyT").textContent = "📖 " + (S.played[today] ? T("Modo fácil · ver mi resultado de hoy", "Easy mode · see today's result") : T("Modo fácil", "Easy mode"));
   $("mDailyD").textContent = T("Opción múltiple de ", "Multiple choice from ") + (practice ? T("la semana 1", "week 1") : refOf(ci));
   $("btnReplay").hidden = !playedDay(today);
   const wk = Math.floor(ci / 7);
@@ -841,7 +842,7 @@ function renderHome() {
   for (let i = 0; i < 7; i++) { const d = ws ? addDays(ws, i) : null; const on = d && goodDay(d); if (on) got++; html += '<i class="' + (on ? "on" : "") + '"></i>'; }
   $("wkPieces").innerHTML = html;
   $("wkScroll").innerHTML = scrollHTML(wk, got);
-  const how = T("Cada día que aciertes 5 o más en la excavación del día, destapas un pedazo del versículo.", "Each day you get 5 or more right in the daily dig, you uncover a piece of the verse.");
+  const how = T("Cada día que aciertes 5 o más en cualquiera de los dos modos, destapas un pedazo del versículo.", "Each day you get 5 or more right in either mode, you uncover a piece of the verse.");
   $("wkInfo").textContent = practice ? T("Los pedazos se empiezan a desenterrar el 1 de enero. ", "Pieces can be uncovered starting January 1. ") + how : got + T(" de 7 pedazos. ", " of 7 pieces. ") + how;
   const jb = joyaBooks().filter(b => b !== "Toda la Biblia").map(bookName).join(", ");
   $("bankNote").textContent = T("Preguntas de la lectura disponibles hasta " + refOf(lastQDay) + ". Joyas escondidas de " + jb + " y de toda la Biblia. Se irán agregando más.", "Reading questions available through " + refOf(lastQDay) + ". Hidden gems from " + jb + " and the whole Bible. More will be added.");
@@ -1332,7 +1333,7 @@ $("langBtn").onclick = () => setLang(isEN() ? "es" : "en");
 
 /* ---------- Eventos ---------- */
 const dayLabel = (kind) => ({ k: kind, p: practice, d: today });
-const LBL = { mix: ["Excavación del día", "Daily dig"], pmx: ["Práctica", "Practice"], joya: ["Joyas del día", "Daily gems"], mc: ["Preguntas de la lectura", "Reading questions"], pj: ["Práctica · Joyas", "Practice · Gems"], pm: ["Práctica · Lectura", "Practice · Reading"] };
+const LBL = { mix: ["Excavación del día", "Daily dig"], pmx: ["Práctica", "Practice"], joya: ["Modo joyas", "Gems mode"], mc: ["Modo fácil", "Easy mode"], pj: ["Práctica · Joyas", "Practice · Gems"], pm: ["Práctica · Lectura", "Practice · Reading"] };
 function labelOf(R) {
   const l = R.label; if (!l || typeof l === "string") return l || "";
   if (l.b) return (l.j ? T("Joyas · ", "Gems · ") : "") + bookName(l.b);
@@ -1350,18 +1351,18 @@ $("btnDaily").onclick = () => {
   if (d) showResult({ type: "mc", label: dayLabel("mc"), m: d.m, res: d.r, qs: d.q, picks: d.p || [] });
   else start("mc", dailySet(today), dayLabel("mc"), practice ? null : today);
 };
-$("btnReplay").onclick = () => { const set = mixDaily(String(Date.now())); start("mix", set.qs, { k: "pmx" }, null, set.kinds); };
+$("btnReplay").onclick = () => { const r = rng(String(Date.now())); if (r() < .5) start("joya", joyaDaily(String(Date.now())), { k: "pj" }, null); else start("mc", dailySet(String(Date.now())), { k: "pm" }, null); };
 function startDig() {
   const d = S.mix[today];
   if (d) return showResult({ type: "mix", label: dayLabel("mix"), m: d.m, res: d.r, qs: d.q, kinds: d.k, picks: d.p || [], hits: d.h || [] });
   const set = mixDaily(today); start("mix", set.qs, dayLabel("mix"), practice ? null : today, set.kinds);
 }
-$("btnStart").onclick = () => { if (!S.seenHow) { renderHow(); G = { kind: "how" }; show("howto"); return; } startDig(); };
-$("btnMore").onclick = () => { renderHome(); G = { kind: "menu" }; show("menu"); };
+function openModes() { renderHome(); G = { kind: "menu" }; show("menu"); try { $("btnDaily").focus({ preventScroll: true }); } catch (e) {} }
+$("btnStart").onclick = () => { if (!S.seenHow) { renderHow(); G = { kind: "how" }; show("howto"); return; } openModes(); };
 $("btnScrolls2").onclick = () => { renderScrolls(); G = { kind: "scrolls" }; show("scrolls"); };
 $("btnBook").onclick = pickBook;
 $("btnHow").onclick = () => { renderHow(); G = { kind: "how" }; show("howto"); };
-$("howGo").onclick = () => { S.seenHow = 1; save(); renderHome(); startDig(); };
+$("howGo").onclick = () => { S.seenHow = 1; save(); openModes(); };
 $("btnScrolls").onclick = () => { renderScrolls(); G = { kind: "scrolls" }; show("scrolls"); };
 $("btnWeek").onclick = pickWeek;
 $("pkList").onclick = e => {
