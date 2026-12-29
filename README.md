@@ -12,3 +12,4 @@ Daily Bible game for the **Plan ECO** reading plan, in Spanish and English.
 
 Sitio estático: se publica tal cual en Vercel, sin configuración.
 Static site: deploys as-is on Vercel, no build step.
+- img/ — Niko (7 rangos), piedras, fondo de excavación y amanecer
