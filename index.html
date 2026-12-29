@@ -123,9 +123,9 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
     <h3 class="mhead" data-t="practiceH">Para practicar</h3>
     <button id="btnBook"><div><b data-t="byBook">Por libro</b><span data-t="byBookD">Joyas de cualquier libro, aunque no lo hayas leído</span></div></button>
     <button id="btnWeek"><div><b data-t="byWeek">Por semana</b><span data-t="byWeekD">Opción múltiple de una semana del plan</span></div></button>
-    <button id="btnScrolls"><div><b data-t="myScrolls">Mis pergaminos</b><span data-t="myScrollsD">Los versículos que vas desenterrando cada semana</span></div></button>
     <button id="btnReplay" hidden><div><b data-t="replayT">Práctica</b><span data-t="replay">Volver a jugar (práctica)</span></div></button>
   </div>
+  <button class="howb scrLink" id="btnScrolls" data-t="myScrolls">Mis Pergaminos</button>
   <button class="back" data-home data-t="back">← Volver</button>
 </section>
 
@@ -455,6 +455,7 @@ header h1,.verse,.brand{text-shadow:2px 2px 0 #000}
 #home .start{width:auto;min-height:54px;display:block;margin:4px auto 12px;padding:0 22px;font-size:12px}
 .hlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
 .hlinks .howb{margin:6px 0 0;font-size:9px}
+.scrLink{margin:18px auto 6px;font-size:10px;color:var(--gold2);background:rgba(29,18,11,.88);padding:0 16px}
 .mhead{font:10px/1.5 var(--px);color:var(--gold2);text-align:center;margin:10px 0 0;text-shadow:2px 2px 0 #000}
 .msub{text-align:center;font-size:18px;color:var(--sand);margin:-6px 0 14px;text-shadow:2px 2px 0 #000}
 .pxNiko{image-rendering:pixelated;transform-box:fill-box;transform-origin:50% 100%;animation:pxdig 1.6s steps(1) infinite}
@@ -546,6 +547,8 @@ body.mgame .opts button.wrong{background:rgba(208,83,58,.55);border-color:#ff9a8
 body.mgame .free input{font:700 20px var(--mf);background:rgba(255,255,255,.92);border:0;border-radius:16px!important;color:#2a1a10;min-height:56px}
 body.mgame .send,body.mgame .pass,body.mgame .next,body.mgame .back{font:800 16px var(--mf);border-radius:16px!important;box-shadow:none!important}
 body.mgame .send,body.mgame .next{background:linear-gradient(135deg,#f6c445,#e09a12);color:#2a1a10}
+body.mgame .free.done .send,body.mgame .free.done .pass{background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.45)!important;border:1px solid rgba(255,255,255,.15)!important;cursor:default}
+body.mgame .free.done input{background:rgba(255,255,255,.35);color:#2a1a10}
 body.mgame .pass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff}
 body.mgame .back{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
 body.mgame .trynote{color:rgba(255,255,255,.7)!important;font:600 14px var(--mf)!important}
@@ -1148,7 +1151,8 @@ function ask() {
     $("qText").textContent = jP(G.qs[G.i]);
     $("qRef").textContent = bookName(q.b) + " · " + q.a.length + T(" respuestas correctas", " correct answers");
     $("ans").value = ""; $("ans").disabled = false; G.tries = [];
-    $("free").querySelectorAll("button").forEach(b => b.disabled = false);
+    $("free").querySelectorAll("button").forEach(b => b.disabled = false); $("free").classList.remove("done");
+    $("free").querySelector(".send").textContent = D.send[isEN() ? 1 : 0];
     setTimeout(() => { try { $("ans").focus({ preventScroll: true }); } catch (e) {} }, 50);
   } else {
     const q = Q[G.qs[G.i]];
@@ -1225,7 +1229,8 @@ function answerJoya(timeout) {
   clearInterval(tick);
   if (!typed && G.tries && G.tries.length) typedLast = G.tries[G.tries.length - 1];
   G.m += gain; G.res.push(t); G.picks.push(typed || typedLast); G.hits.push(a ? a.k : -1); typedLast = ""; G.tries = [];
-  $("ans").disabled = true; $("free").querySelectorAll("button").forEach(b => b.disabled = true);
+  $("ans").disabled = true; $("free").querySelectorAll("button").forEach(b => b.disabled = true); $("free").classList.add("done");
+  $("free").querySelector(".send").textContent = a ? T("Respondido ✓", "Answered ✓") : T("Terminado", "Done");
   const rare = q.a.filter(x => x !== a).sort((x, y) => y[1] - x[1]).slice(0, 6);
   G.lastTier = t; paintTierbox();
   $("tierbox").hidden = false;
