@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesoro Escondido</title>
+<meta name="claude:search" content="Juego bíblico diario bilingüe (español e inglés) basado en las lecturas del Plan ECO, con estilo de arcade retro y pixel art. Cada día hay siete preguntas con muchas respuestas correctas, donde las menos conocidas valen más, y otras siete de opción múltiple; un minero excava capas con piedras preciosas y sube de rango. Se parece a un juego de trivia diario de respuestas raras o de excavación.">
+<meta name="theme-color" content="#2a1a10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Figtree:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1a10;--bg2:#3a2618;--sand:#f3e6c8;--sand2:#e6d3aa;--ink:#2a1a10;--mut:#c9b38a;--gold:#f0b429;--gold2:#ffd76a;--red:#d0533a;--line:rgba(243,230,200,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--sand);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 6px}
+.brand{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+header h1{font-size:clamp(34px,9vw,48px);color:var(--gold2);margin-top:4px}
+.verse{color:var(--mut);font-size:15px;margin:6px 0 0;max-width:46ch}
+</style>
+<header class="wrap">
+  <div class="hdr"><div class="brand" data-t="brand">Plan ECO · Juego bíblico</div><span class="hdrR"><button class="langb" id="langBtn" aria-label="Idioma / Language"><b data-l="es">ES</b><i>|</i><b data-l="en">EN</b></button><button class="snd" id="snd2" aria-label="Música encendida"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden/></svg></button></span></div>
+  <h1 data-t="title">Tesoro Escondido</h1>
+  <p class="verse" data-t="verse">«Si como a la plata la buscares, y la escudriñares como a tesoros, entonces entenderás el temor de Jehová.» Proverbios 2:4-5</p>
+</header>
+
+<!-- ============ INICIO ============ -->
+<style>
+#home .hero{position:relative;margin:16px 0 0;border-radius:22px;overflow:hidden;background:#1d120b}
+#home .hero svg{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.stats div{background:#21150d;padding:12px 10px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--gold2);font-family:Cinzel,serif}
+.stats span{font-size:13px;color:var(--mut)}
+.today{margin:18px 0 0;background:var(--sand);color:var(--ink);border-radius:20px;padding:18px}
+.today small{font-size:13px;font-weight:600;color:#7a5a36}
+.today h2{font-size:26px;margin:4px 0 2px}
+.today p{margin:0 0 14px;color:#5a4128}
+.go{width:100%;background:var(--gold);color:var(--ink);font-weight:700;font-size:18px;min-height:56px}
+.go:hover{background:var(--gold2)}
+.ghost{background:transparent;color:var(--ink);border:2px solid rgba(42,26,16,.25);width:100%;margin-top:10px;font-weight:600}
+.ghost.link{border:0;min-height:40px;text-decoration:underline;color:#7a5a36}
+.today .hint{margin:8px 0 0;font-size:14px;color:#7a5a36;text-align:center}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0 0}
+.modes button{background:var(--bg2);color:var(--sand);text-align:left;padding:14px;min-height:88px;border:1px solid var(--line)}
+.modes b{display:block;font-size:17px;color:var(--gold2)}
+.modes span{font-size:14px;color:var(--mut)}
+.week{margin:14px 0 0;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.week h3{font-size:18px;color:var(--gold2)}
+.pieces{display:flex;gap:6px;margin:10px 0 4px}
+.pieces i{flex:1;height:10px;border-radius:5px;background:rgba(243,230,200,.14)}
+.pieces i.on{background:var(--gold)}
+.week p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:18px 0 0}
+details.pastor{margin:10px 0 40px;font-size:14px;color:var(--mut)}
+details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.sw{display:flex;align-items:center;gap:10px;margin-top:4px}
+.sw input{width:22px;height:22px;accent-color:var(--gold)}
+</style>
+<main id="home" class="wrap">
+  <div class="hero">
+    <svg viewBox="0 0 160 84" shape-rendering="crispEdges" role="img" aria-label="Escena pixelada de un minero excavando hacia un cofre entre capas de tierra con piedras preciosas"><rect width="160" height="84" fill="#1d120b"/><rect width="160" height="12" fill="#31506b"/><rect class="tw" style="animation-delay:1.2s" x="84" y="3" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:2.5s" x="14" y="2" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.7s" x="26" y="6" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:0.1s" x="131" y="4" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:0.2s" x="113" y="7" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:0.2s" x="25" y="7" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.9s" x="33" y="4" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:0.1s" x="17" y="7" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.7s" x="58" y="1" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.3s" x="36" y="5" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.7s" x="32" y="5" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.7s" x="48" y="2" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:0.3s" x="50" y="6" width="1" height="1" fill="#ffd76a"/><rect class="tw" style="animation-delay:1.9s" x="18" y="1" width="1" height="1" fill="#ffd76a"/><rect x="146" y="2" width="6" height="6" fill="#ffd76a"/><rect x="145" y="3" width="8" height="4" fill="#ffd76a"/><rect x="0" y="11" width="160" height="3" fill="#5f7a3a"/><rect x="0" y="11" width="4" height="1" fill="#31506b"/><rect x="4" y="11" width="4" height="1" fill="#31506b"/><rect x="8" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="12" y="11" width="4" height="1" fill="#31506b"/><rect x="16" y="11" width="4" height="1" fill="#31506b"/><rect x="20" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="24" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="28" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="32" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="36" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="40" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="44" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="48" y="11" width="4" height="1" fill="#31506b"/><rect x="52" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="56" y="11" width="4" height="1" fill="#31506b"/><rect x="60" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="64" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="68" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="72" y="11" width="4" height="1" fill="#31506b"/><rect x="76" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="80" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="84" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="88" y="11" width="4" height="1" fill="#31506b"/><rect x="92" y="11" width="4" height="1" fill="#31506b"/><rect x="96" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="100" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="104" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="108" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="112" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="116" y="11" width="4" height="1" fill="#31506b"/><rect x="120" y="11" width="4" height="1" fill="#31506b"/><rect x="124" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="128" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="132" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="136" y="11" width="4" height="1" fill="#31506b"/><rect x="140" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="144" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="148" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="152" y="11" width="4" height="1" fill="#31506b"/><rect x="156" y="10" width="4" height="1" fill="#5f7a3a"/><rect x="0" y="14" width="160" height="10" fill="#7a5233"/><rect x="0" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="4" y="13" width="4" height="1" fill="#7a5233"/><rect x="8" y="13" width="4" height="1" fill="#7a5233"/><rect x="12" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="16" y="13" width="4" height="1" fill="#7a5233"/><rect x="20" y="13" width="4" height="1" fill="#7a5233"/><rect x="24" y="13" width="4" height="1" fill="#7a5233"/><rect x="28" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="32" y="13" width="4" height="1" fill="#7a5233"/><rect x="36" y="13" width="4" height="1" fill="#7a5233"/><rect x="40" y="13" width="4" height="1" fill="#7a5233"/><rect x="44" y="13" width="4" height="1" fill="#7a5233"/><rect x="48" y="13" width="4" height="1" fill="#7a5233"/><rect x="52" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="56" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="60" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="64" y="13" width="4" height="1" fill="#7a5233"/><rect x="68" y="13" width="4" height="1" fill="#7a5233"/><rect x="72" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="76" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="80" y="13" width="4" height="1" fill="#7a5233"/><rect x="84" y="13" width="4" height="1" fill="#7a5233"/><rect x="88" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="92" y="13" width="4" height="1" fill="#7a5233"/><rect x="96" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="100" y="13" width="4" height="1" fill="#7a5233"/><rect x="104" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="108" y="13" width="4" height="1" fill="#7a5233"/><rect x="112" y="13" width="4" height="1" fill="#7a5233"/><rect x="116" y="13" width="4" height="1" fill="#7a5233"/><rect x="120" y="13" width="4" height="1" fill="#7a5233"/><rect x="124" y="13" width="4" height="1" fill="#7a5233"/><rect x="128" y="13" width="4" height="1" fill="#7a5233"/><rect x="132" y="13" width="4" height="1" fill="#7a5233"/><rect x="136" y="13" width="4" height="1" fill="#7a5233"/><rect x="140" y="14" width="4" height="1" fill="#5f7a3a"/><rect x="144" y="13" width="4" height="1" fill="#7a5233"/><rect x="148" y="13" width="4" height="1" fill="#7a5233"/><rect x="152" y="13" width="4" height="1" fill="#7a5233"/><rect x="156" y="13" width="4" height="1" fill="#7a5233"/><rect x="37" y="18" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="136" y="17" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="156" y="19" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="131" y="19" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="13" y="18" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="143" y="18" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="101" y="18" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="100" y="15" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="123" y="20" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:3.0s"><rect x="34" y="15" width="1" height="3" fill="#c0392b"/><rect x="33" y="16" width="3" height="1" fill="#c0392b"/><rect x="34" y="16" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:1.8s"><rect x="37" y="17" width="1" height="3" fill="#c0392b"/><rect x="36" y="18" width="3" height="1" fill="#c0392b"/><rect x="37" y="18" width="1" height="1" fill="#fff"/></g><rect x="0" y="24" width="160" height="10" fill="#94643c"/><rect x="0" y="23" width="4" height="1" fill="#94643c"/><rect x="4" y="23" width="4" height="1" fill="#94643c"/><rect x="8" y="23" width="4" height="1" fill="#94643c"/><rect x="12" y="23" width="4" height="1" fill="#94643c"/><rect x="16" y="23" width="4" height="1" fill="#94643c"/><rect x="20" y="23" width="4" height="1" fill="#94643c"/><rect x="24" y="23" width="4" height="1" fill="#94643c"/><rect x="28" y="23" width="4" height="1" fill="#94643c"/><rect x="32" y="24" width="4" height="1" fill="#7a5233"/><rect x="36" y="23" width="4" height="1" fill="#94643c"/><rect x="40" y="23" width="4" height="1" fill="#94643c"/><rect x="44" y="23" width="4" height="1" fill="#94643c"/><rect x="48" y="23" width="4" height="1" fill="#94643c"/><rect x="52" y="24" width="4" height="1" fill="#7a5233"/><rect x="56" y="23" width="4" height="1" fill="#94643c"/><rect x="60" y="23" width="4" height="1" fill="#94643c"/><rect x="64" y="24" width="4" height="1" fill="#7a5233"/><rect x="68" y="24" width="4" height="1" fill="#7a5233"/><rect x="72" y="24" width="4" height="1" fill="#7a5233"/><rect x="76" y="24" width="4" height="1" fill="#7a5233"/><rect x="80" y="23" width="4" height="1" fill="#94643c"/><rect x="84" y="23" width="4" height="1" fill="#94643c"/><rect x="88" y="23" width="4" height="1" fill="#94643c"/><rect x="92" y="23" width="4" height="1" fill="#94643c"/><rect x="96" y="23" width="4" height="1" fill="#94643c"/><rect x="100" y="23" width="4" height="1" fill="#94643c"/><rect x="104" y="24" width="4" height="1" fill="#7a5233"/><rect x="108" y="23" width="4" height="1" fill="#94643c"/><rect x="112" y="23" width="4" height="1" fill="#94643c"/><rect x="116" y="23" width="4" height="1" fill="#94643c"/><rect x="120" y="23" width="4" height="1" fill="#94643c"/><rect x="124" y="23" width="4" height="1" fill="#94643c"/><rect x="128" y="23" width="4" height="1" fill="#94643c"/><rect x="132" y="23" width="4" height="1" fill="#94643c"/><rect x="136" y="23" width="4" height="1" fill="#94643c"/><rect x="140" y="23" width="4" height="1" fill="#94643c"/><rect x="144" y="23" width="4" height="1" fill="#94643c"/><rect x="148" y="23" width="4" height="1" fill="#94643c"/><rect x="152" y="23" width="4" height="1" fill="#94643c"/><rect x="156" y="23" width="4" height="1" fill="#94643c"/><rect x="136" y="29" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="128" y="27" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="57" y="29" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="49" y="31" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="61" y="31" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="102" y="30" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="58" y="26" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="132" y="28" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="91" y="30" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="7" y="25" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:0.6s"><rect x="118" y="27" width="1" height="3" fill="#e07b39"/><rect x="117" y="28" width="3" height="1" fill="#e07b39"/><rect x="118" y="28" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:2.9s"><rect x="123" y="27" width="1" height="3" fill="#e07b39"/><rect x="122" y="28" width="3" height="1" fill="#e07b39"/><rect x="123" y="28" width="1" height="1" fill="#fff"/></g><rect x="0" y="34" width="160" height="10" fill="#a7774a"/><rect x="0" y="33" width="4" height="1" fill="#a7774a"/><rect x="4" y="33" width="4" height="1" fill="#a7774a"/><rect x="8" y="33" width="4" height="1" fill="#a7774a"/><rect x="12" y="33" width="4" height="1" fill="#a7774a"/><rect x="16" y="33" width="4" height="1" fill="#a7774a"/><rect x="20" y="34" width="4" height="1" fill="#94643c"/><rect x="24" y="33" width="4" height="1" fill="#a7774a"/><rect x="28" y="33" width="4" height="1" fill="#a7774a"/><rect x="32" y="33" width="4" height="1" fill="#a7774a"/><rect x="36" y="34" width="4" height="1" fill="#94643c"/><rect x="40" y="33" width="4" height="1" fill="#a7774a"/><rect x="44" y="34" width="4" height="1" fill="#94643c"/><rect x="48" y="33" width="4" height="1" fill="#a7774a"/><rect x="52" y="33" width="4" height="1" fill="#a7774a"/><rect x="56" y="33" width="4" height="1" fill="#a7774a"/><rect x="60" y="34" width="4" height="1" fill="#94643c"/><rect x="64" y="33" width="4" height="1" fill="#a7774a"/><rect x="68" y="34" width="4" height="1" fill="#94643c"/><rect x="72" y="33" width="4" height="1" fill="#a7774a"/><rect x="76" y="34" width="4" height="1" fill="#94643c"/><rect x="80" y="33" width="4" height="1" fill="#a7774a"/><rect x="84" y="33" width="4" height="1" fill="#a7774a"/><rect x="88" y="34" width="4" height="1" fill="#94643c"/><rect x="92" y="34" width="4" height="1" fill="#94643c"/><rect x="96" y="34" width="4" height="1" fill="#94643c"/><rect x="100" y="33" width="4" height="1" fill="#a7774a"/><rect x="104" y="33" width="4" height="1" fill="#a7774a"/><rect x="108" y="33" width="4" height="1" fill="#a7774a"/><rect x="112" y="33" width="4" height="1" fill="#a7774a"/><rect x="116" y="33" width="4" height="1" fill="#a7774a"/><rect x="120" y="33" width="4" height="1" fill="#a7774a"/><rect x="124" y="34" width="4" height="1" fill="#94643c"/><rect x="128" y="33" width="4" height="1" fill="#a7774a"/><rect x="132" y="34" width="4" height="1" fill="#94643c"/><rect x="136" y="33" width="4" height="1" fill="#a7774a"/><rect x="140" y="33" width="4" height="1" fill="#a7774a"/><rect x="144" y="33" width="4" height="1" fill="#a7774a"/><rect x="148" y="33" width="4" height="1" fill="#a7774a"/><rect x="152" y="33" width="4" height="1" fill="#a7774a"/><rect x="156" y="33" width="4" height="1" fill="#a7774a"/><rect x="134" y="40" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="35" y="38" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="49" y="41" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="54" y="35" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="64" y="36" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="61" y="41" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="150" y="37" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="66" y="39" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="107" y="41" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:2.0s"><rect x="104" y="38" width="1" height="3" fill="#3a3a3a"/><rect x="103" y="39" width="3" height="1" fill="#3a3a3a"/><rect x="104" y="39" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:1.6s"><rect x="42" y="36" width="1" height="3" fill="#3a3a3a"/><rect x="41" y="37" width="3" height="1" fill="#3a3a3a"/><rect x="42" y="37" width="1" height="1" fill="#fff"/></g><rect x="0" y="44" width="160" height="10" fill="#6d665f"/><rect x="0" y="43" width="4" height="1" fill="#6d665f"/><rect x="4" y="44" width="4" height="1" fill="#a7774a"/><rect x="8" y="43" width="4" height="1" fill="#6d665f"/><rect x="12" y="43" width="4" height="1" fill="#6d665f"/><rect x="16" y="43" width="4" height="1" fill="#6d665f"/><rect x="20" y="43" width="4" height="1" fill="#6d665f"/><rect x="24" y="43" width="4" height="1" fill="#6d665f"/><rect x="28" y="44" width="4" height="1" fill="#a7774a"/><rect x="32" y="43" width="4" height="1" fill="#6d665f"/><rect x="36" y="43" width="4" height="1" fill="#6d665f"/><rect x="40" y="43" width="4" height="1" fill="#6d665f"/><rect x="44" y="44" width="4" height="1" fill="#a7774a"/><rect x="48" y="43" width="4" height="1" fill="#6d665f"/><rect x="52" y="43" width="4" height="1" fill="#6d665f"/><rect x="56" y="43" width="4" height="1" fill="#6d665f"/><rect x="60" y="43" width="4" height="1" fill="#6d665f"/><rect x="64" y="43" width="4" height="1" fill="#6d665f"/><rect x="68" y="43" width="4" height="1" fill="#6d665f"/><rect x="72" y="43" width="4" height="1" fill="#6d665f"/><rect x="76" y="44" width="4" height="1" fill="#a7774a"/><rect x="80" y="43" width="4" height="1" fill="#6d665f"/><rect x="84" y="43" width="4" height="1" fill="#6d665f"/><rect x="88" y="44" width="4" height="1" fill="#a7774a"/><rect x="92" y="43" width="4" height="1" fill="#6d665f"/><rect x="96" y="43" width="4" height="1" fill="#6d665f"/><rect x="100" y="43" width="4" height="1" fill="#6d665f"/><rect x="104" y="44" width="4" height="1" fill="#a7774a"/><rect x="108" y="44" width="4" height="1" fill="#a7774a"/><rect x="112" y="43" width="4" height="1" fill="#6d665f"/><rect x="116" y="43" width="4" height="1" fill="#6d665f"/><rect x="120" y="43" width="4" height="1" fill="#6d665f"/><rect x="124" y="44" width="4" height="1" fill="#a7774a"/><rect x="128" y="43" width="4" height="1" fill="#6d665f"/><rect x="132" y="44" width="4" height="1" fill="#a7774a"/><rect x="136" y="43" width="4" height="1" fill="#6d665f"/><rect x="140" y="44" width="4" height="1" fill="#a7774a"/><rect x="144" y="44" width="4" height="1" fill="#a7774a"/><rect x="148" y="43" width="4" height="1" fill="#6d665f"/><rect x="152" y="43" width="4" height="1" fill="#6d665f"/><rect x="156" y="43" width="4" height="1" fill="#6d665f"/><rect x="109" y="45" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="54" y="50" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="31" y="51" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="39" y="50" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="93" y="46" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="64" y="46" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="119" y="46" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="24" y="48" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="124" y="46" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:3.0s"><rect x="51" y="48" width="1" height="3" fill="#9b59d0"/><rect x="50" y="49" width="3" height="1" fill="#9b59d0"/><rect x="51" y="49" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:1.1s"><rect x="122" y="46" width="1" height="3" fill="#9b59d0"/><rect x="121" y="47" width="3" height="1" fill="#9b59d0"/><rect x="122" y="47" width="1" height="1" fill="#fff"/></g><rect x="0" y="54" width="160" height="10" fill="#4a4440"/><rect x="0" y="53" width="4" height="1" fill="#4a4440"/><rect x="4" y="53" width="4" height="1" fill="#4a4440"/><rect x="8" y="53" width="4" height="1" fill="#4a4440"/><rect x="12" y="53" width="4" height="1" fill="#4a4440"/><rect x="16" y="54" width="4" height="1" fill="#6d665f"/><rect x="20" y="54" width="4" height="1" fill="#6d665f"/><rect x="24" y="53" width="4" height="1" fill="#4a4440"/><rect x="28" y="54" width="4" height="1" fill="#6d665f"/><rect x="32" y="53" width="4" height="1" fill="#4a4440"/><rect x="36" y="53" width="4" height="1" fill="#4a4440"/><rect x="40" y="53" width="4" height="1" fill="#4a4440"/><rect x="44" y="53" width="4" height="1" fill="#4a4440"/><rect x="48" y="53" width="4" height="1" fill="#4a4440"/><rect x="52" y="53" width="4" height="1" fill="#4a4440"/><rect x="56" y="53" width="4" height="1" fill="#4a4440"/><rect x="60" y="53" width="4" height="1" fill="#4a4440"/><rect x="64" y="53" width="4" height="1" fill="#4a4440"/><rect x="68" y="53" width="4" height="1" fill="#4a4440"/><rect x="72" y="53" width="4" height="1" fill="#4a4440"/><rect x="76" y="53" width="4" height="1" fill="#4a4440"/><rect x="80" y="53" width="4" height="1" fill="#4a4440"/><rect x="84" y="54" width="4" height="1" fill="#6d665f"/><rect x="88" y="53" width="4" height="1" fill="#4a4440"/><rect x="92" y="54" width="4" height="1" fill="#6d665f"/><rect x="96" y="53" width="4" height="1" fill="#4a4440"/><rect x="100" y="54" width="4" height="1" fill="#6d665f"/><rect x="104" y="53" width="4" height="1" fill="#4a4440"/><rect x="108" y="53" width="4" height="1" fill="#4a4440"/><rect x="112" y="53" width="4" height="1" fill="#4a4440"/><rect x="116" y="53" width="4" height="1" fill="#4a4440"/><rect x="120" y="53" width="4" height="1" fill="#4a4440"/><rect x="124" y="54" width="4" height="1" fill="#6d665f"/><rect x="128" y="53" width="4" height="1" fill="#4a4440"/><rect x="132" y="53" width="4" height="1" fill="#4a4440"/><rect x="136" y="53" width="4" height="1" fill="#4a4440"/><rect x="140" y="53" width="4" height="1" fill="#4a4440"/><rect x="144" y="53" width="4" height="1" fill="#4a4440"/><rect x="148" y="53" width="4" height="1" fill="#4a4440"/><rect x="152" y="53" width="4" height="1" fill="#4a4440"/><rect x="156" y="53" width="4" height="1" fill="#4a4440"/><rect x="67" y="61" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="31" y="58" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="2" y="57" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="141" y="58" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="68" y="59" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="33" y="55" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="134" y="60" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="61" y="55" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="41" y="57" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="12" y="56" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:0.9s"><rect x="120" y="56" width="1" height="3" fill="#f1c40f"/><rect x="119" y="57" width="3" height="1" fill="#f1c40f"/><rect x="120" y="57" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:1.0s"><rect x="41" y="57" width="1" height="3" fill="#f1c40f"/><rect x="40" y="58" width="3" height="1" fill="#f1c40f"/><rect x="41" y="58" width="1" height="1" fill="#fff"/></g><rect x="0" y="64" width="160" height="10" fill="#7c858c"/><rect x="0" y="63" width="4" height="1" fill="#7c858c"/><rect x="4" y="63" width="4" height="1" fill="#7c858c"/><rect x="8" y="63" width="4" height="1" fill="#7c858c"/><rect x="12" y="63" width="4" height="1" fill="#7c858c"/><rect x="16" y="63" width="4" height="1" fill="#7c858c"/><rect x="20" y="63" width="4" height="1" fill="#7c858c"/><rect x="24" y="64" width="4" height="1" fill="#4a4440"/><rect x="28" y="63" width="4" height="1" fill="#7c858c"/><rect x="32" y="64" width="4" height="1" fill="#4a4440"/><rect x="36" y="63" width="4" height="1" fill="#7c858c"/><rect x="40" y="64" width="4" height="1" fill="#4a4440"/><rect x="44" y="64" width="4" height="1" fill="#4a4440"/><rect x="48" y="64" width="4" height="1" fill="#4a4440"/><rect x="52" y="63" width="4" height="1" fill="#7c858c"/><rect x="56" y="63" width="4" height="1" fill="#7c858c"/><rect x="60" y="63" width="4" height="1" fill="#7c858c"/><rect x="64" y="63" width="4" height="1" fill="#7c858c"/><rect x="68" y="63" width="4" height="1" fill="#7c858c"/><rect x="72" y="63" width="4" height="1" fill="#7c858c"/><rect x="76" y="64" width="4" height="1" fill="#4a4440"/><rect x="80" y="63" width="4" height="1" fill="#7c858c"/><rect x="84" y="63" width="4" height="1" fill="#7c858c"/><rect x="88" y="63" width="4" height="1" fill="#7c858c"/><rect x="92" y="63" width="4" height="1" fill="#7c858c"/><rect x="96" y="63" width="4" height="1" fill="#7c858c"/><rect x="100" y="63" width="4" height="1" fill="#7c858c"/><rect x="104" y="64" width="4" height="1" fill="#4a4440"/><rect x="108" y="63" width="4" height="1" fill="#7c858c"/><rect x="112" y="63" width="4" height="1" fill="#7c858c"/><rect x="116" y="63" width="4" height="1" fill="#7c858c"/><rect x="120" y="64" width="4" height="1" fill="#4a4440"/><rect x="124" y="63" width="4" height="1" fill="#7c858c"/><rect x="128" y="63" width="4" height="1" fill="#7c858c"/><rect x="132" y="63" width="4" height="1" fill="#7c858c"/><rect x="136" y="63" width="4" height="1" fill="#7c858c"/><rect x="140" y="64" width="4" height="1" fill="#4a4440"/><rect x="144" y="63" width="4" height="1" fill="#7c858c"/><rect x="148" y="63" width="4" height="1" fill="#7c858c"/><rect x="152" y="63" width="4" height="1" fill="#7c858c"/><rect x="156" y="64" width="4" height="1" fill="#4a4440"/><rect x="0" y="67" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="93" y="67" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="140" y="67" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="62" y="65" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="91" y="66" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="0" y="67" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="97" y="65" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="121" y="67" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="128" y="70" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:0.8s"><rect x="21" y="65" width="1" height="3" fill="#2f6fde"/><rect x="20" y="66" width="3" height="1" fill="#2f6fde"/><rect x="21" y="66" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:1.2s"><rect x="110" y="65" width="1" height="3" fill="#2f6fde"/><rect x="109" y="66" width="3" height="1" fill="#2f6fde"/><rect x="110" y="66" width="1" height="1" fill="#fff"/></g><rect x="0" y="74" width="160" height="11" fill="#9a7420"/><rect x="0" y="73" width="4" height="1" fill="#9a7420"/><rect x="4" y="73" width="4" height="1" fill="#9a7420"/><rect x="8" y="73" width="4" height="1" fill="#9a7420"/><rect x="12" y="73" width="4" height="1" fill="#9a7420"/><rect x="16" y="73" width="4" height="1" fill="#9a7420"/><rect x="20" y="74" width="4" height="1" fill="#7c858c"/><rect x="24" y="73" width="4" height="1" fill="#9a7420"/><rect x="28" y="74" width="4" height="1" fill="#7c858c"/><rect x="32" y="73" width="4" height="1" fill="#9a7420"/><rect x="36" y="73" width="4" height="1" fill="#9a7420"/><rect x="40" y="73" width="4" height="1" fill="#9a7420"/><rect x="44" y="73" width="4" height="1" fill="#9a7420"/><rect x="48" y="74" width="4" height="1" fill="#7c858c"/><rect x="52" y="73" width="4" height="1" fill="#9a7420"/><rect x="56" y="73" width="4" height="1" fill="#9a7420"/><rect x="60" y="73" width="4" height="1" fill="#9a7420"/><rect x="64" y="73" width="4" height="1" fill="#9a7420"/><rect x="68" y="73" width="4" height="1" fill="#9a7420"/><rect x="72" y="73" width="4" height="1" fill="#9a7420"/><rect x="76" y="73" width="4" height="1" fill="#9a7420"/><rect x="80" y="73" width="4" height="1" fill="#9a7420"/><rect x="84" y="73" width="4" height="1" fill="#9a7420"/><rect x="88" y="74" width="4" height="1" fill="#7c858c"/><rect x="92" y="74" width="4" height="1" fill="#7c858c"/><rect x="96" y="73" width="4" height="1" fill="#9a7420"/><rect x="100" y="73" width="4" height="1" fill="#9a7420"/><rect x="104" y="73" width="4" height="1" fill="#9a7420"/><rect x="108" y="74" width="4" height="1" fill="#7c858c"/><rect x="112" y="73" width="4" height="1" fill="#9a7420"/><rect x="116" y="73" width="4" height="1" fill="#9a7420"/><rect x="120" y="74" width="4" height="1" fill="#7c858c"/><rect x="124" y="73" width="4" height="1" fill="#9a7420"/><rect x="128" y="73" width="4" height="1" fill="#9a7420"/><rect x="132" y="73" width="4" height="1" fill="#9a7420"/><rect x="136" y="74" width="4" height="1" fill="#7c858c"/><rect x="140" y="73" width="4" height="1" fill="#9a7420"/><rect x="144" y="73" width="4" height="1" fill="#9a7420"/><rect x="148" y="73" width="4" height="1" fill="#9a7420"/><rect x="152" y="73" width="4" height="1" fill="#9a7420"/><rect x="156" y="73" width="4" height="1" fill="#9a7420"/><rect x="59" y="82" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="126" y="81" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="19" y="82" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="157" y="78" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="19" y="77" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="3" y="82" width="2" height="1" fill="rgba(0,0,0,.18)"/><rect x="15" y="82" width="2" height="1" fill="rgba(0,0,0,.18)"/><g class="tw" style="animation-delay:2.0s"><rect x="26" y="76" width="1" height="3" fill="#bfefff"/><rect x="25" y="77" width="3" height="1" fill="#bfefff"/><rect x="26" y="77" width="1" height="1" fill="#fff"/></g><g class="tw" style="animation-delay:1.4s"><rect x="146" y="78" width="1" height="3" fill="#bfefff"/><rect x="145" y="79" width="3" height="1" fill="#bfefff"/><rect x="146" y="79" width="1" height="1" fill="#fff"/></g><rect x="2" y="9" width="1" height="2" fill="#7fa04a"/><rect x="8" y="9" width="1" height="2" fill="#7fa04a"/><rect x="14" y="9" width="1" height="2" fill="#7fa04a"/><rect x="20" y="9" width="1" height="2" fill="#7fa04a"/><rect x="26" y="9" width="1" height="2" fill="#7fa04a"/><rect x="32" y="9" width="1" height="2" fill="#7fa04a"/><rect x="38" y="9" width="1" height="2" fill="#7fa04a"/><rect x="44" y="9" width="1" height="2" fill="#7fa04a"/><rect x="50" y="9" width="1" height="2" fill="#7fa04a"/><rect x="56" y="9" width="1" height="2" fill="#7fa04a"/><rect x="62" y="9" width="1" height="2" fill="#7fa04a"/><rect x="68" y="9" width="1" height="2" fill="#7fa04a"/><rect x="74" y="9" width="1" height="2" fill="#7fa04a"/><rect x="80" y="9" width="1" height="2" fill="#7fa04a"/><rect x="86" y="9" width="1" height="2" fill="#7fa04a"/><rect x="92" y="9" width="1" height="2" fill="#7fa04a"/><rect x="98" y="9" width="1" height="2" fill="#7fa04a"/><rect x="104" y="9" width="1" height="2" fill="#7fa04a"/><rect x="110" y="9" width="1" height="2" fill="#7fa04a"/><rect x="116" y="9" width="1" height="2" fill="#7fa04a"/><rect x="122" y="9" width="1" height="2" fill="#7fa04a"/><rect x="128" y="9" width="1" height="2" fill="#7fa04a"/><rect x="134" y="9" width="1" height="2" fill="#7fa04a"/><rect x="140" y="9" width="1" height="2" fill="#7fa04a"/><rect x="146" y="9" width="1" height="2" fill="#7fa04a"/><rect x="152" y="9" width="1" height="2" fill="#7fa04a"/><rect x="158" y="9" width="1" height="2" fill="#7fa04a"/><rect x="74" y="11" width="12" height="66" fill="#120a05"/><rect x="75" y="14" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="19" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="24" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="29" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="34" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="39" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="44" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="49" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="54" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="59" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="64" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="69" width="10" height="1" fill="#8a6a3e"/><rect x="75" y="74" width="10" height="1" fill="#8a6a3e"/><rect x="74" y="11" width="1" height="66" fill="#8a6a3e"/><rect x="85" y="11" width="1" height="66" fill="#8a6a3e"/><g transform="translate(71 75)"><rect x="1" y="1" width="16" height="7" fill="#8a4f22"/><rect x="2" y="0" width="14" height="2" fill="#a8622b"/><rect x="1" y="2" width="16" height="1" fill="#f0b429"/><rect x="8" y="3" width="2" height="2" fill="#ffd76a"/><rect x="3" y="1" width="1" height="7" fill="#f0b429"/><rect x="14" y="1" width="1" height="7" fill="#f0b429"/></g><rect class="dust" style="animation-delay:0.0s" x="40" y="80" width="1" height="1" fill="#c9a56a"/><rect class="dust" style="animation-delay:0.9s" x="61" y="80" width="1" height="1" fill="#c9a56a"/><rect class="dust" style="animation-delay:1.8s" x="89" y="80" width="1" height="1" fill="#c9a56a"/><rect class="dust" style="animation-delay:2.7s" x="31" y="80" width="1" height="1" fill="#c9a56a"/><rect class="dust" style="animation-delay:3.6s" x="131" y="80" width="1" height="1" fill="#c9a56a"/><rect class="dust" style="animation-delay:4.5s" x="14" y="80" width="1" height="1" fill="#c9a56a"/><g id="heroMiner" transform="translate(88 -4) scale(.95)"></g></svg>
+    <div class="stats">
+      <div><b id="stMeters">0</b><span data-t="stM">metros excavados</span></div>
+      <div><b id="stStreak">0</b><span data-t="stS">días seguidos</span></div>
+      <div><b id="stTreasure">0</b><span data-t="stT">tesoros</span></div>
+    </div>
+    <div class="rank"><svg id="rkIcon" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg><div><span data-t="yourRank">Tu rango</span><b id="rkName">Aprendiz</b><small id="rkNext"></small></div></div>
+  </div>
+
+  <section class="today" aria-live="polite">
+    <small id="tdLabel">Lectura de hoy</small>
+    <h2 id="tdRef">Génesis 1–3</h2>
+    <p id="tdInfo">Siete preguntas · 25 segundos cada una</p>
+    <button class="go" id="btnJoya">Joyas del día</button>
+    <p class="blink" aria-hidden="true" data-t="press">▶ Presiona para jugar</p>
+    <p class="hint" data-t="hint">Muchas respuestas son correctas. Las menos conocidas valen más.</p>
+    <button class="ghost" id="btnDaily">Preguntas de la lectura</button>
+    <button class="ghost link" id="btnReplay" hidden data-t="replay">Volver a jugar (práctica)</button>
+  </section>
+
+  <div class="modes">
+    <button id="btnBook"><b data-t="byBook">Por libro</b><span data-t="byBookD">Joyas de cualquier libro, aunque no lo hayas leído</span></button>
+    <button id="btnWeek"><b data-t="byWeek">Por semana</b><span data-t="byWeekD">Opción múltiple de una semana del plan</span></button>
+  </div>
+
+  <section class="week">
+    <h3 id="wkName">Tesoro de la semana</h3>
+    <div class="pieces" id="wkPieces"></div>
+    <p id="wkInfo"></p>
+  </section>
+
+  <p class="note" id="bankNote"></p>
+  <details class="pastor">
+    <summary data-t="leader">Opciones para el líder</summary>
+    <label class="sw"><input type="checkbox" id="unlockAll"> <span data-t="unlock">Desbloquear todas las preguntas (para revisar el juego)</span></label>
+  </details>
+</main>
+
+<!-- ============ ELEGIR LIBRO / SEMANA ============ -->
+<style>
+#pick h2{font-size:28px;color:var(--gold2);margin:20px 0 4px}
+#pick p{color:var(--mut);margin:0 0 14px}
+.list{display:grid;gap:10px;margin-bottom:24px}
+.list button{background:var(--sand);color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.list button span{font-weight:500;color:#7a5a36;font-size:14px;text-align:right}
+.list h3{font-size:18px;color:var(--gold2);margin:10px 0 0}
+.list .sub{color:var(--mut);font-size:14px;margin:-4px 0 0}
+.back{background:transparent;color:var(--sand);border:1px solid var(--line);margin:8px 0 40px}
+</style>
+<section id="pick" class="wrap" hidden>
+  <h2 id="pkTitle">Por libro</h2>
+  <p id="pkSub">Diez preguntas que van de lo fácil a lo profundo.</p>
+  <div class="list" id="pkList"></div>
+  <button class="back" data-home data-t="back">← Volver</button>
+</section>
+
+<!-- ============ JUEGO ============ -->
+<style>
+#game{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;padding-top:12px;padding-bottom:40px}
+.shaft{position:relative;border-radius:14px;overflow:hidden;height:min(66vh,520px);position:sticky;top:12px}
+.shaft .ly{position:absolute;left:0;right:0}
+.shaft .mk{position:absolute;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(240,180,41,.3);transition:top .7s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
+.shaft .mk svg{width:20px;height:20px}
+.shaft .dug{position:absolute;left:16%;right:16%;top:0;height:0;background:linear-gradient(#24160d,#120a05);border-radius:0 0 12px 12px;box-shadow:inset 0 0 8px #000,0 0 0 2px rgba(240,180,41,.25);transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.shaft .mk.dig{animation:dig .22s 4}
+.shaft .mk.bump{animation:bump .45s}
+@keyframes dig{50%{transform:translateY(5px) rotate(-25deg)}}
+@keyframes bump{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.shaft .gain{position:absolute;left:50%;transform:translateX(-50%);font:700 13px Figtree,sans-serif;color:var(--gold2);text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none;animation:rise 1.6s forwards;z-index:3}
+.shaft .gain.no{color:#f19b86}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+.shaft .dirt{position:absolute;left:50%;width:6px;height:6px;border-radius:2px;background:#c9a56a;pointer-events:none;animation:fly .8s ease-out forwards;z-index:2}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.shaft .chest{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.pips{display:flex;gap:5px}
+.pips i{width:16px;height:16px;border-radius:4px;background:rgba(243,230,200,.15)}
+.pips i.ok{background:var(--gold)}.pips i.no{background:#4a3a30;outline:2px solid var(--red);outline-offset:-2px}.pips i.now{outline:2px solid var(--sand);outline-offset:-2px}
+.depth{font-family:Cinzel,serif;font-size:22px;color:var(--gold2);margin:8px 0 2px}
+.layer{font-size:14px;color:var(--mut)}
+.timer{height:8px;border-radius:4px;background:rgba(243,230,200,.12);margin:12px 0;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.qcard{background:var(--sand);color:var(--ink);border-radius:20px;padding:18px;position:relative}
+.tr{display:flex;align-items:center;gap:6px}
+.snd{background:transparent;color:var(--sand);min-height:44px;width:44px;padding:0;display:grid;place-items:center;border-radius:12px}
+.stage{position:absolute;inset:0;border-radius:20px;background:#20140c;display:grid;place-items:start center;padding-top:28px;z-index:5;animation:stageOut .3s 1.1s forwards;overflow:hidden}
+.stage svg{width:min(85%,280px);height:auto}
+.stage .pk{transform-origin:150px 40px;transform-box:view-box;animation:swing .3s 3 cubic-bezier(.5,0,.8,.6)}
+.stage .mound{transform-origin:120px 150px;transform-box:view-box;animation:jolt .3s 3}
+.stage .spark{opacity:0;animation:spark .3s 3}
+.stage .chip{position:absolute;left:50%;top:150px;width:8px;height:8px;border-radius:2px;background:#c9a56a;animation:fly .6s ease-out forwards}
+.stage .chip.rk{background:#9aa0a5}
+@keyframes swing{0%{transform:rotate(-55deg)}75%{transform:rotate(8deg)}100%{transform:rotate(-55deg)}}
+@keyframes jolt{70%{transform:scale(1)}80%{transform:scale(1.06,.94)}100%{transform:scale(1)}}
+@keyframes spark{70%{opacity:0}75%{opacity:1}100%{opacity:0}}
+@keyframes stageOut{to{opacity:0;visibility:hidden}}
+.qcard small{font-size:13px;font-weight:600;color:#7a5a36}
+.qcard h2{font-family:Figtree,sans-serif;font-weight:700;font-size:21px;line-height:1.3;margin:6px 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{background:#fff8e8;color:var(--ink);text-align:left;border:2px solid #e0cba0;font-weight:600;padding:10px 14px;line-height:1.3}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.right{background:var(--gold);border-color:var(--gold)}
+.opts button.wrong{background:#f3c7bb;border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.fb{min-height:24px;margin:12px 0 0;font-weight:600;color:var(--gold2)}
+.fb.bad{color:#f19b86}
+.next{width:100%;background:var(--gold);color:var(--ink);font-weight:700;margin-top:8px}
+.free input{width:100%;font:600 18px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #d9c497;background:#fff8e8;color:var(--ink);min-height:52px}
+.free input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.free input.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.frow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;margin-top:10px}
+.send{background:var(--ink);color:var(--sand);font-weight:700}
+.pass{background:transparent;border:2px solid #d9c497;color:#5a4128;font-weight:600}
+.tierbox{margin-top:4px}
+.trynote{margin:8px 0 0;font-size:13px;color:#7a5a36}
+.tier{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;color:#fff;font-size:16px}
+.tierbox p{margin:10px 0 6px;color:#5a4128;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;padding:4px 10px;border-radius:999px;background:#fff8e8;border:1px solid #d9c497;color:var(--ink)}
+.chips span i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tierbox details{margin-top:10px;font-size:14px;color:#5a4128}
+.tierbox summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+</style>
+<section id="game" class="wrap" hidden>
+  <div class="shaft" id="shaft" aria-hidden="true"></div>
+  <div class="lvl" id="lvl" hidden aria-live="polite"></div>
+  <div>
+    <div class="top"><div class="pips" id="pips"></div><span class="tr"><span id="qCount">1 de 7</span><button class="snd" id="snd" aria-label="Sonido encendido" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndWave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path id="sndOff" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden/></svg></button></span></div>
+    <div class="depth" id="gDepth">0 m</div>
+    <div class="layer" id="gLayer">Tierra</div>
+    <div class="timer"><i id="tBar"></i></div>
+    <div class="qcard">
+      <small id="qRef">Génesis 1–3</small>
+      <h2 id="qText"></h2>
+      <div class="opts" id="opts"></div>
+      <form class="free" id="free" hidden autocomplete="off">
+        <input id="ans" type="text" enterkeyhint="send" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Tu respuesta" placeholder="Escribe tu respuesta" data-tp="ph">
+        <div class="frow"><button type="submit" class="send" data-t="send">Responder</button><button type="button" class="pass" id="btnPass" data-t="pass">No sé</button></div>
+        <p class="trynote" data-t="trynote">Si tu respuesta no vale, puedes intentar otra mientras corre el tiempo.</p>
+      </form>
+      <div class="tierbox" id="tierbox" hidden></div>
+    </div>
+    <div class="fb" id="fb" aria-live="assertive"></div>
+    <button class="next" id="btnNext" hidden>Siguiente</button>
+    <button class="back" id="btnQuit" data-t="quit">Salir</button>
+  </div>
+</section>
+
+<!-- ============ RESULTADO ============ -->
+<style>
+#end{padding-top:12px;padding-bottom:40px}
+.res{background:var(--sand);color:var(--ink);border-radius:22px;padding:22px;text-align:center}
+.res small{font-weight:600;color:#7a5a36;font-size:14px}
+.res .big{font-family:Cinzel,serif;font-size:clamp(44px,12vw,64px);color:#8a4f22;line-height:1;margin:8px 0}
+.res h2{font-size:24px;margin:6px 0}
+.res p{margin:6px 0;color:#5a4128}
+.grid{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.grid i{width:30px;height:30px;border-radius:7px;background:#cdb88f}
+.grid i.ok{background:var(--gold)}
+.capa{font-weight:700;color:#5a4128;font-size:17px;margin-top:-2px}
+.gemWrap{position:relative;width:150px;height:118px;margin:10px auto 4px}
+.gemBig{width:120px;display:block;margin:6px auto 0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.gemWrap.anim .gemBig{animation:gemIn 1.2s cubic-bezier(.2,1.2,.4,1) both,gemGlow 2.6s 1.3s ease-in-out infinite}
+@keyframes gemIn{0%{transform:translateY(-80px) scale(.15);opacity:0}45%{transform:translateY(0) scale(1.18);opacity:1}60%{transform:scale(.94,1.06)}75%{transform:scaleX(-1)}90%{transform:scaleX(1.05)}100%{transform:none}}
+@keyframes gemGlow{50%{filter:drop-shadow(0 0 16px var(--gc,#fff)) brightness(1.15)}}
+.spk{position:absolute;width:18px;height:18px;background:#e8a623;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+.gemWrap.anim .spk{animation:twinkle 1.8s 1.1s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.res h2.reveal{animation:fadeUp .5s .95s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stage.gemshow{place-items:center;padding:0;animation:stageOut .3s 1.35s forwards;background:radial-gradient(circle,#3b2a10,#20140c 70%)}
+.gemshow .gs{text-align:center}
+.gemshow svg{width:120px;animation:gemIn 1s cubic-bezier(.2,1.2,.4,1) both;filter:drop-shadow(0 0 18px #ffd76a)}
+.gemshow b{display:block;font:700 26px Cinzel,serif;color:var(--gold2);margin-top:8px;animation:fadeUp .4s .5s both}
+.gemshow small{display:block;color:var(--sand);font-size:15px;margin-top:4px;animation:fadeUp .4s .7s both}
+.piece{font-weight:600;color:#8a4f22;font-size:15px}
+.gems{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-inline:-8px;margin-top:14px;border-top:1px solid #d9c497;padding-top:12px}
+.gems div{font-size:9.5px;letter-spacing:-.3px;line-height:1.2;color:#7a5a36;opacity:.45}
+.gems div.on{opacity:1;color:var(--ink);font-weight:700}
+.gems div.now svg{transform:scale(1.25)}
+.gems svg{width:26px;height:21px;display:block;margin:0 auto 3px}
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.share button,.share a{min-height:48px;border-radius:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.share button{background:var(--ink);color:var(--sand)}
+.share a{background:#2f8f4e;color:#fff}
+.review{margin:20px 0 0}
+.review h3{font-size:20px;color:var(--gold2);margin-bottom:10px}
+.rv{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rv b{display:block}
+.rv span{color:var(--mut)}
+.rv.no b::before{content:"✗ ";color:var(--red)}.rv.ok b::before{content:"✓ ";color:var(--gold)}
+.rv em{font-style:normal;font-weight:700}
+.legend.end{justify-content:center;color:#5a4128}
+</style>
+<section id="end" class="wrap" hidden>
+  <div class="res">
+    <small id="rTitle">Excavación del día</small>
+    <div class="big" id="rMeters">0 m</div>
+    <div class="capa" id="rCapa">Capa: Tierra</div>
+    <div class="rrank"><svg id="rRankIcon" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg><span id="rRank">Aprendiz</span></div>
+    <div class="gemWrap" id="rGemWrap">
+    <svg class="gemBig" id="rGem" viewBox="0 0 100 80" aria-hidden="true"><path id="rGemFill" d="M25 4h50l21 22-46 50L4 26z" fill="#c0392b" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M25 4l10 22h30l10-22M4 26h92M35 26l15 50 15-50" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M25 4h50l-10 22H35z" fill="rgba(255,255,255,.28)"/></svg>
+      <i class="spk" style="left:4%;top:18%"></i><i class="spk" style="left:84%;top:8%;animation-delay:.5s"></i><i class="spk" style="left:88%;top:62%;animation-delay:1s"></i><i class="spk" style="left:10%;top:70%;animation-delay:1.3s"></i><i class="spk" style="left:48%;top:-6%;animation-delay:.8s"></i>
+    </div>
+    <h2 id="rHead">¡Encontraste un jaspe!</h2>
+    <p id="rSub"></p>
+    <div class="grid" id="rGrid"></div>
+    <div class="legend end" id="rLegend" hidden></div>
+    <p class="piece" id="rPiece"></p>
+    <div class="gems" id="rGems" aria-label="Piedras por capa"></div>
+    <div class="share">
+      <button id="btnCopy" data-t="copy">Copiar resultado</button>
+      <a id="btnWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="review"><h3 data-t="review">Repaso de respuestas</h3><div id="rList"></div></div>
+  <button class="back" data-home data-t="backHome">← Volver al inicio</button>
+</section>
+
+<style>
+/* ===== Estilo retro de arcade ===== */
+:root{--px:"Press Start 2P",monospace;--vt:VT323,monospace;--pix:#120a05}
+body{font-family:var(--vt);font-size:21px;line-height:1.2}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(rgba(0,0,0,.13) 0 1px,transparent 1px 3px)}
+h1,h2,h3,.brand,button,.stats b,.stats span,.depth,.capa,.big,.today small,.qcard small,.tier,.lvl,.rank span,.rank b,.rrank,.pips+span,#qCount,.gems div,.legend,.piece,.modes b{font-family:var(--px);letter-spacing:0;font-weight:400}
+header h1{font-size:clamp(20px,6.4vw,34px);line-height:1.35;color:var(--gold2);text-shadow:3px 3px 0 #8a4f22,6px 6px 0 #000}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hdrR{display:flex;align-items:center;gap:2px}
+.langb{background:#1d120b;color:var(--mut);font:9px var(--px);min-height:40px;padding:0 10px;display:flex;align-items:center;gap:6px;box-shadow:0 0 0 3px var(--pix)}
+.langb i{font-style:normal;opacity:.5}
+.langb b{font-weight:400}
+.langb b.on{color:var(--gold2)}
+.brand{font-size:9px;color:var(--mut)}
+.verse{font-size:19px;line-height:1.15}
+.snd{background:transparent;color:var(--sand);min-height:44px;width:44px;padding:0;display:grid;place-items:center;border-radius:0}
+#home .hero,.today,.qcard,.res,.week,.modes button,.list button,.shaft,.stage{border-radius:0!important;box-shadow:0 -4px 0 0 var(--pix),0 4px 0 0 var(--pix),-4px 0 0 0 var(--pix),4px 0 0 0 var(--pix),8px 8px 0 0 rgba(0,0,0,.35)}
+#home .hero{margin-top:20px}
+#home .hero svg{image-rendering:pixelated}
+.tw{animation:tw 2.4s steps(2) infinite}
+@keyframes tw{50%{opacity:.15}}
+.dust{animation:dust 6s linear infinite}
+@keyframes dust{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.stats b{font-size:15px;margin-bottom:6px}
+.stats span{font-size:8px;line-height:1.5}
+.rank{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1d120b;border-top:4px solid var(--pix)}
+#home .rank svg{width:48px;height:48px;flex:none;image-rendering:pixelated;animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.rank span{display:block;font-size:8px;color:var(--mut)}
+.rank b{display:block;font-size:12px;color:var(--gold2);margin:6px 0 4px}
+.rank small{display:block;font-size:17px;color:var(--mut)}
+button{border-radius:0!important;transition:transform .05s}
+button:active:not(:disabled){transform:translate(2px,2px)}
+.go,.next{font-size:13px;line-height:1.4;box-shadow:inset -4px -4px 0 #b57c12,inset 4px 4px 0 #ffe28f,4px 4px 0 #000}
+.ghost{font-size:10px;line-height:1.5;padding:10px}
+.ghost.link{font-family:var(--vt);font-size:19px}
+.today small,.qcard small{font-size:8px;line-height:1.6}
+.today h2{font-size:15px;line-height:1.5;margin:8px 0 6px}
+.today p,.today .hint{font-size:19px}
+.blink{text-align:center;font:10px var(--px);color:#8a4f22;margin:10px 0 0;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.modes b{font-size:11px;line-height:1.5;margin-bottom:6px}
+.modes span{font-size:18px}
+.week h3{font-size:11px;line-height:1.6}
+.pieces i{border-radius:0}
+.week p,.note,details.pastor{font-size:18px}
+#pick h2{font-size:16px;line-height:1.5}
+.list button{font-size:10px;line-height:1.5;padding:12px}
+.list button span{font-family:var(--vt);font-size:18px}
+.list h3{font-size:11px}
+.back{font-size:10px}
+.depth{font-size:16px}
+.layer{font-size:18px}
+.pips i{border-radius:0}
+.timer{height:12px;border-radius:0;background:#1d120b;box-shadow:0 0 0 3px var(--pix)}
+.timer i{background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 10px)}
+.timer.hurry i{background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 10px);animation:blink .4s steps(1) infinite}
+.qcard h2{font-family:var(--vt);font-size:27px;line-height:1.1;font-weight:400}
+.opts button{font-family:var(--vt);font-size:23px;line-height:1.1;border:3px solid #d9c497}
+.free input{font-family:var(--vt);font-size:26px;border-radius:0;border-width:3px}
+.send,.pass{font-size:10px}
+.trynote{font-size:17px!important}
+.fb{font-size:21px}
+.tier{border-radius:0;font-size:9px;line-height:1.5;padding:8px 10px}
+.tierbox p{font-size:19px}
+.chips span{border-radius:0;font-size:18px}
+.tierbox details{font-size:18px}
+.res .big{font-size:clamp(24px,8vw,36px);line-height:1.2;color:#8a4f22;text-shadow:3px 3px 0 #e0cba0}
+.res h2{font-size:14px;line-height:1.5}
+.res p,.res small{font-size:19px}
+.capa{font-size:10px;margin-top:6px}
+.rrank{display:flex;justify-content:center;align-items:center;gap:8px;font-size:9px;color:#8a4f22;margin-top:10px}
+.rrank svg{width:32px;height:32px;image-rendering:pixelated}
+.grid i{border-radius:0}
+.piece{font-size:9px;line-height:1.6}
+.legend{font-size:8px;line-height:1.8}
+.gems div{font-size:6px;line-height:1.6}
+.share button,.share a{border-radius:0;font:10px var(--px)}
+.review h3{font-size:11px}
+.rv{font-size:19px}
+/* minero en el pozo */
+.shaft .mk{width:40px;height:40px;margin-left:-20px;border-radius:0;background:none;box-shadow:none}
+.shaft .mk svg{width:40px;height:40px}
+.miner .fb2{display:none}
+.miner.dig .fa{animation:fa .26s steps(1) 4}
+.miner.dig .fb2{display:inline;animation:fb2 .26s steps(1) 4}
+@keyframes fa{0%{opacity:0}50%{opacity:1}}
+@keyframes fb2{0%{opacity:1}50%{opacity:0}}
+.shaft .mk:not(.dig) svg{animation:bob 1.4s steps(2) infinite}
+.stage .big8{width:min(62%,200px);image-rendering:pixelated}
+.stage .big8 .fb2{animation:fb2 .3s steps(1) infinite}
+.stage .big8 .fa{animation:fa .3s steps(1) infinite}
+.lvl{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:#1d120b;color:var(--gold2);text-align:center;padding:14px 18px;font-size:11px;line-height:1.7;box-shadow:0 0 0 4px var(--gold),8px 8px 0 #000;animation:lvl 2.2s steps(8) forwards;pointer-events:none;width:max-content;max-width:92vw}
+.lvl svg{width:64px;height:64px;display:block;margin:0 auto 8px;image-rendering:pixelated}
+.lvl small{display:block;color:var(--sand);font-size:8px}
+@keyframes lvl{0%{opacity:0;transform:translate(-50%,20px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+.herodig .fa{animation:fa .5s steps(1) infinite}.herodig .fb2{animation:fb2 .5s steps(1) infinite}
+#rkIcon .fb2,#rRankIcon .fb2,.lvl svg .fb2{display:none}
+.gemshow b{font:13px var(--px);line-height:1.6}
+.gemshow small{font-size:20px}
+</style>
+<script src="plan.js"></script>
+
+<script src="preguntas.js"></script>
+<script src="joyas.js"></script>
+<script src="preguntas_en.js"></script>
+<script src="joyas_en.js"></script>
+<script>
+{
+const START = "2027-01-01";
+const SECS = 25;
+const KEY = "tesoro-eco-v1";
+const Q = window.PREGUNTAS || [];
+const J = window.JOYAS || [];
+const PLAN = window.PLAN || [];
+const TESOROS = ["Hoja de olivo","Escalera de Bet-el","Túnica de colores","Arquilla de juncos","Vasija de maná","Tablas de piedra","Pectoral de doce piedras","Candelero de oro","Vara de Aarón","Serpiente de bronce","Cordón de grana","Trompeta de Jericó","Honda de David","Arpa de David","Templo de Salomón","Manto de Elías"];
+/* Capas: [metros, nombre, color de la capa, piedra que se encuentra, color de la piedra, artículo] */
+const LAYERS = [[0,"Tierra","#7a5233","Jaspe","#c0392b","un"],[350,"Arcilla","#94643c","Ágata","#e07b39","un"],[800,"Grava","#a7774a","Ónice","#3a3a3a","un"],[1300,"Roca","#6d665f","Amatista","#9b59d0","una"],[1800,"Granito","#4a4440","Topacio","#f1c40f","un"],[2300,"Veta de plata","#7c858c","Zafiro","#2f6fde","un"],[2800,"Veta de oro","#9a7420","Diamante","#bfefff","un"]];
+const MAXD = 3200;
+/* Rareza de las respuestas libres */
+const TIER = ["Sin respuesta válida","Común","Poco común","Rara","Muy rara","Joya escondida"];
+const PTS = [0,10,25,50,75,100];
+const TCOL = ["#6b5a4a","#a07a4c","#4f9466","#3f78bf","#8656c0","#e0a21a"];
+const TEMO = ["⬛","🟫","🟩","🟦","🟪","💎"];
+const MPP = 4; // metros por punto
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => (n < 10 ? "0" : "") + n;
+const dstr = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parseD = s => { const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const ymd = s => { const d = parseD(s); return [d.getFullYear(), d.getMonth(), d.getDate()]; };
+const diff = (a, b) => Math.round((Date.UTC(...ymd(b)) - Date.UTC(...ymd(a))) / 864e5);
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); };
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fecha = s => { const d = parseD(s); return S.lang === "en" ? MONTHS[d.getMonth()] + " " + d.getDate() : d.getDate() + " " + MESES[d.getMonth()]; };
+const fmt = n => n.toLocaleString("es");
+
+let S = { played: {}, joyas: {}, unlock: false };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+S.joyas = S.joyas || {};
+if (!S.lang) S.lang = /^en/i.test(navigator.language || "") ? "en" : "es";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const today = dstr(new Date());
+const idxRaw = diff(START, today);
+const practice = idxRaw < 0;
+const lastQDay = Q.reduce((m, q) => Math.max(m, q[0]), 0);
+function curIdx() { return practice ? 6 : Math.min(idxRaw, PLAN.length - 1); }
+function poolMax() { return S.unlock ? PLAN.length - 1 : curIdx(); }
+function avail() { return Q.filter(q => q[0] <= poolMax()); }
+function refOf(day) { const p = PLAN[day]; return p ? bookName(p[0]) + " " + p[1].replace("-", "–") : T("Repaso", "Review"); }
+function bookOf(day) { return PLAN[day] ? PLAN[day][0] : ""; }
+function firstDay(book) { return PLAN.findIndex(p => p[0] === book); }
+
+/* Números aleatorios con semilla: todos reciben las mismas preguntas el mismo día */
+function rng(seed) { let h = 1779033703 ^ seed.length; for (const c of seed) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickWeighted(list, n, w, r) { list = list.slice(); const out = []; while (out.length < n && list.length) { const tot = list.reduce((s, q) => s + w(q), 0); let x = r() * tot, i = 0; for (; i < list.length - 1; i++) { x -= w(list[i]); if (x <= 0) break; } out.push(list.splice(i, 1)[0]); } return out; }
+
+
+/* ---------- Idioma / Language ---------- */
+const QE = window.PREGUNTAS_EN || [], JE = window.JOYAS_EN || [];
+const isEN = () => S.lang === "en";
+const T = (es, en) => isEN() ? en : es;
+const BOOK_EN = {"Génesis":"Genesis","Éxodo":"Exodus","Levítico":"Leviticus","Números":"Numbers","Deuteronomio":"Deuteronomy","Josué":"Joshua","Jueces":"Judges","Rut":"Ruth","1 Samuel":"1 Samuel","2 Samuel":"2 Samuel","1 Reyes":"1 Kings","2 Reyes":"2 Kings","1 Crónicas":"1 Chronicles","2 Crónicas":"2 Chronicles","Esdras":"Ezra","Nehemías":"Nehemiah","Ester":"Esther","Job":"Job","Salmos":"Psalms","Proverbios":"Proverbs","Eclesiastés":"Ecclesiastes","Cantares":"Song of Solomon","Isaías":"Isaiah","Jeremías":"Jeremiah","Lamentaciones":"Lamentations","Ezequiel":"Ezekiel","Daniel":"Daniel","Oseas":"Hosea","Joel":"Joel","Amós":"Amos","Abdías":"Obadiah","Jonás":"Jonah","Miqueas":"Micah","Nahúm":"Nahum","Habacuc":"Habakkuk","Sofonías":"Zephaniah","Hageo":"Haggai","Zacarías":"Zechariah","Malaquías":"Malachi","Mateo":"Matthew","Marcos":"Mark","Lucas":"Luke","Juan":"John","Hechos":"Acts","Romanos":"Romans","1 Corintios":"1 Corinthians","2 Corintios":"2 Corinthians","Gálatas":"Galatians","Efesios":"Ephesians","Filipenses":"Philippians","Colosenses":"Colossians","1 Tesalonicenses":"1 Thessalonians","2 Tesalonicenses":"2 Thessalonians","1 Timoteo":"1 Timothy","2 Timoteo":"2 Timothy","Tito":"Titus","Filemón":"Philemon","Hebreos":"Hebrews","Santiago":"James","1 Pedro":"1 Peter","2 Pedro":"2 Peter","1 Juan":"1 John","2 Juan":"2 John","3 Juan":"3 John","Judas":"Jude","Apocalipsis":"Revelation","Toda la Biblia":"Whole Bible"};
+const bookName = b => isEN() ? (BOOK_EN[b] || b) : b;
+const LAYER_EN = [["Soil","Jasper","a"],["Clay","Agate","an"],["Gravel","Onyx","an"],["Rock","Amethyst","an"],["Granite","Topaz","a"],["Silver vein","Sapphire","a"],["Gold vein","Diamond","a"]];
+const layerName = i => isEN() ? LAYER_EN[i][0] : LAYERS[i][1];
+const gemName = i => isEN() ? LAYER_EN[i][1] : LAYERS[i][3];
+const RANK_EN = ["Apprentice","Digger","Miner","Expert miner","Foreman","Master miner","Great treasure hunter"];
+const rankName = i => isEN() ? RANK_EN[i] : RANKS[i][0];
+const TIER_EN = ["No valid answer","Common","Uncommon","Rare","Very rare","Hidden gem"];
+const tierName = t => isEN() ? TIER_EN[t] : TIER[t];
+const TESOROS_EN = ["Olive leaf","Bethel ladder","Coat of many colours","Ark of bulrushes","Pot of manna","Tables of stone","Breastplate of twelve stones","Golden candlestick","Aaron's rod","Brasen serpent","Scarlet cord","Trumpet of Jericho","David's sling","David's harp","Solomon's temple","Elijah's mantle"];
+const tesoro = w => isEN() ? TESOROS_EN[w % TESOROS_EN.length] : TESOROS[w % TESOROS.length];
+const DIFF = { es: ["", "Superficie", "Profunda", "Muy profunda"], en: ["", "Surface", "Deep", "Very deep"] };
+/* Pregunta de opción múltiple en el idioma elegido: [pregunta, correcta, incorrectas...] */
+const qT = i => isEN() && QE[i] ? QE[i] : Q[i].slice(2);
+const jP = i => isEN() && JE[i] ? JE[i].p : J[i].p;
+const jA = (i, k) => isEN() && JE[i] ? JE[i].a[k].split("|")[0] : J[i].a[k][0];
+const D = {
+  brand: ["Plan ECO · Juego bíblico", "Plan ECO · Bible game"],
+  title: ["Tesoro Escondido", "Hidden Treasure"],
+  verse: ["«Si como a la plata la buscares, y la escudriñares como a tesoros, entonces entenderás el temor de Jehová.» Proverbios 2:4-5", "“If thou seekest her as silver, and searchest for her as for hid treasures; then shalt thou understand the fear of the LORD.” Proverbs 2:4-5"],
+  stM: ["metros excavados", "meters dug"], stS: ["días seguidos", "day streak"], stT: ["tesoros", "treasures"],
+  yourRank: ["Tu rango", "Your rank"], press: ["▶ Presiona para jugar", "▶ Press to play"],
+  hint: ["Muchas respuestas son correctas. Las menos conocidas valen más.", "Many answers are correct. The less known ones are worth more."],
+  replay: ["Volver a jugar (práctica)", "Play again (practice)"],
+  byBook: ["Por libro", "By book"], byBookD: ["Joyas de cualquier libro, aunque no lo hayas leído", "Gems from any book, even if you haven't read it"],
+  byWeek: ["Por semana", "By week"], byWeekD: ["Opción múltiple de una semana del plan", "Multiple choice from one week of the plan"],
+  leader: ["Opciones para el líder", "Leader options"], unlock: ["Desbloquear todas las preguntas (para revisar el juego)", "Unlock all questions (to review the game)"],
+  back: ["← Volver", "← Back"], ph: ["Escribe tu respuesta", "Type your answer"], send: ["Responder", "Answer"], pass: ["No sé", "Skip"],
+  trynote: ["Si tu respuesta no vale, puedes intentar otra mientras corre el tiempo. Puedes responder en español o en inglés.", "If your answer isn't valid, you can try another while time runs. You can answer in English or Spanish."],
+  quit: ["Salir", "Quit"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
+};
+function applyLang() {
+  document.documentElement.lang = isEN() ? "en" : "es";
+  document.querySelectorAll("[data-t]").forEach(el => { const v = D[el.dataset.t]; if (v) el.textContent = v[isEN() ? 1 : 0]; });
+  document.querySelectorAll("[data-tp]").forEach(el => { const v = D[el.dataset.tp]; if (v) el.placeholder = v[isEN() ? 1 : 0]; });
+  document.querySelectorAll("#langBtn b").forEach(b => b.classList.toggle("on", b.dataset.l === (isEN() ? "en" : "es")));
+  document.title = D.title[isEN() ? 1 : 0];
+}
+
+/* ---------- Preguntas de la lectura (opción múltiple) ---------- */
+function dailySet(seed) {
+  const r = rng(seed), ci = curIdx(), A = avail();
+  const wk = Math.floor(ci / 7), ws = wk * 7;
+  let recent = A.filter(q => q[0] >= ws && q[0] <= ci);
+  let older = A.filter(q => q[0] < ws);
+  if (!recent.length) { const top = A.reduce((m, q) => Math.max(m, q[0]), 0); recent = A.filter(q => q[0] > top - 7); older = A.filter(q => q[0] <= top - 7); }
+  const nOld = older.length ? Math.min(3, older.length) : 0;
+  const todayQ = shuffle(recent.filter(q => q[0] === ci), r).slice(0, 2);
+  const rest = pickWeighted(recent.filter(q => !todayQ.includes(q)), 7 - nOld - todayQ.length, q => 1, r);
+  const oldQ = pickWeighted(older, nOld, q => { const ago = Math.max(1, wk - Math.floor(q[0] / 7)); return 1 + (q[1] - 1) * Math.min(ago, 4) * 0.8; }, r);
+  let set = todayQ.concat(rest, oldQ);
+  if (set.length < 7) set = set.concat(shuffle(A.filter(q => !set.includes(q)), r).slice(0, 7 - set.length));
+  return set.sort((a, b) => a[1] - b[1] || r() - .5).map(q => Q.indexOf(q));
+}
+function roundSet(list, n, seed) { const r = rng(seed); return shuffle(list, r).slice(0, n).sort((a, b) => a[1] - b[1]).map(q => Q.indexOf(q)); }
+
+/* ---------- Joyas escondidas (respuesta libre) ---------- */
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^((el|la|los|las|un|una|y|the|a|an|and) )+/, "");
+J.forEach((q, qi) => q.a.forEach((a, k) => { a.k = k; a.qi = qi; a.keys = [a[0]].concat(a[2] ? a[2].split("|") : [], JE[qi] && JE[qi].a[k] ? JE[qi].a[k].split("|") : []).map(norm).filter(Boolean); }));
+function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+function matchAnswer(input, q) {
+  const n = norm(input); if (!n) return null;
+  for (const a of q.a) if (a.keys.includes(n)) return a;
+  let best = null, bl = 0;
+  const padN = " " + n + " ";
+  for (const a of q.a) for (const k of a.keys) if (k.length >= 3 && padN.includes(" " + k + " ") && (k.length > bl || (k.length === bl && a[1] > best[1]))) { best = a; bl = k.length; }
+  if (best) return best;
+  let bd = 9;
+  for (const a of q.a) for (const k of a.keys) { if (k.length < 5) continue; const d = lev(n, k), ok = k.length >= 8 ? 2 : 1; if (d <= ok && d < bd) { bd = d; best = a; } }
+  return best;
+}
+function joyaBooks() { const b = []; J.forEach(q => { if (!b.includes(q.b)) b.push(q.b); }); return b; }
+function joyaDaily(seed) {
+  const r = rng("joya" + seed), ci = curIdx();
+  const read = joyaBooks().filter(b => b !== "Toda la Biblia" && firstDay(b) >= 0 && firstDay(b) <= (practice ? 6 : poolMax()));
+  const cur = bookOf(ci);
+  const curQ = J.filter(q => q.b === (read.includes(cur) ? cur : read[read.length - 1]));
+  const otherQ = J.filter(q => read.includes(q.b) && !curQ.includes(q));
+  const gen = J.filter(q => q.b === "Toda la Biblia");
+  let set = shuffle(curQ, r).slice(0, otherQ.length ? 2 : 4);
+  set = set.concat(shuffle(otherQ, r).slice(0, 2));
+  set = set.concat(shuffle(gen, r).slice(0, 7 - set.length));
+  return shuffle(set, r).map(q => J.indexOf(q));
+}
+
+/* ---------- Inicio ---------- */
+const validN = d => d ? d.r.filter(x => x > 0).length : 0;
+const goodDay = d => validN(S.played[d]) >= 5 || validN(S.joyas[d]) >= 5;
+const playedDay = d => S.played[d] || S.joyas[d];
+function streak() { let n = 0, d = playedDay(today) ? today : addDays(today, -1); while (playedDay(d)) { n++; d = addDays(d, -1); } return n; }
+function renderHome() {
+  const best = Math.max(S.best || 0, ...Object.values(S.played).concat(Object.values(S.joyas)).map(x => x.m), 0), br = rankIdx(best);
+  $("rkIcon").innerHTML = minerInner(br); $("rkName").textContent = rankName(br);
+  $("rkNext").textContent = (best ? T("Mejor excavación: ", "Best dig: ") + fmt(best) + " m · " : "") + nextRankText(best);
+  const hm = document.getElementById("heroMiner"); if (hm) hm.innerHTML = '<g class="herodig">' + minerInner(br) + "</g>";
+  const all = Object.values(S.played).concat(Object.values(S.joyas));
+  $("stMeters").textContent = fmt(all.reduce((s, x) => s + x.m, 0));
+  $("stStreak").textContent = streak();
+  $("stTreasure").textContent = Object.keys(Object.assign({}, S.played, S.joyas)).filter(goodDay).length;
+  const ci = curIdx();
+  if (practice) {
+    const left = -idxRaw;
+    $("tdLabel").textContent = T("Vista previa · el plan empieza el 1 de enero", "Preview · the plan starts January 1");
+    $("tdRef").textContent = T("Semana 1: Génesis 1–24", "Week 1: Genesis 1–24");
+    $("tdInfo").textContent = T("Faltan " + left + (left === 1 ? " día" : " días") + ". Mientras tanto, practica con Génesis y preguntas de toda la Biblia.", left + (left === 1 ? " day" : " days") + " to go. Meanwhile, practice with Genesis and questions from the whole Bible.");
+  } else {
+    $("tdLabel").textContent = T("Lectura de hoy · día ", "Today's reading · day ") + (ci + 1) + " · " + fecha(today);
+    $("tdRef").textContent = refOf(ci);
+    $("tdInfo").textContent = T("Dos juegos de siete preguntas · 25 segundos cada una", "Two games of seven questions · 25 seconds each");
+  }
+  $("btnJoya").textContent = S.joyas[today] ? T("Ver mis joyas de hoy", "See today's gems") : T("Joyas del día", "Daily gems");
+  $("btnDaily").textContent = S.played[today] ? T("Ver mis preguntas de hoy", "See today's questions") : T("Preguntas de la lectura", "Reading questions");
+  $("btnReplay").hidden = !(S.played[today] || S.joyas[today]);
+  const wk = Math.floor(ci / 7);
+  const ws = practice ? null : addDays(START, wk * 7);
+  $("wkName").textContent = T("Tesoro de la semana: ", "Treasure of the week: ") + tesoro(wk);
+  let got = 0, html = "";
+  for (let i = 0; i < 7; i++) { const d = ws ? addDays(ws, i) : null; const on = d && goodDay(d); if (on) got++; html += '<i class="' + (on ? "on" : "") + '"></i>'; }
+  $("wkPieces").innerHTML = html;
+  const how = T("Ganas una pieza cada día que logres 5 o más aciertos en cualquiera de los dos juegos.", "You win a piece each day you get 5 or more right in either game.");
+  $("wkInfo").textContent = practice ? T("Las piezas se empiezan a ganar el 1 de enero. ", "Pieces can be won starting January 1. ") + how : got + T(" de 7 piezas. ", " of 7 pieces. ") + how;
+  const jb = joyaBooks().filter(b => b !== "Toda la Biblia").map(bookName).join(", ");
+  $("bankNote").textContent = T("Preguntas de la lectura disponibles hasta " + refOf(lastQDay) + ". Joyas escondidas de " + jb + " y de toda la Biblia. Se irán agregando más.", "Reading questions available through " + refOf(lastQDay) + ". Hidden gems from " + jb + " and the whole Bible. More will be added.");
+  $("unlockAll").checked = !!S.unlock;
+}
+
+/* ---------- Pozo ---------- */
+function layerAt(m) { let l = LAYERS[0]; for (const x of LAYERS) if (m >= x[0]) l = x; return l; }
+function drawShaft() {
+  let h = "";
+  LAYERS.forEach((l, i) => { const top = l[0] / MAXD * 100, bot = (LAYERS[i + 1] ? LAYERS[i + 1][0] : MAXD) / MAXD * 100; h += '<div class="ly" style="top:' + top + '%;height:' + (bot - top) + '%;background:' + l[2] + '"></div>'; });
+  h += '<svg class="chest" viewBox="0 0 60 46"><rect x="2" y="16" width="56" height="28" rx="3" fill="#8a4f22"/><path d="M2 18 Q30 -6 58 18Z" fill="#a8622b"/><rect x="2" y="16" width="56" height="5" fill="#f0b429"/></svg>';
+  h += '<div class="dug" id="dug"></div>';
+  h += '<div class="mk miner" id="mk">' + minerSVG(rankIdx(G ? G.m : 0)) + '</div>';
+  $("shaft").innerHTML = h;
+}
+function depthPct(m) { return Math.min(m / MAXD, .86) * 100; }
+function moveMarker(m) { const mk = $("mk"), dug = $("dug"); if (mk) { mk.style.top = "calc(" + depthPct(m) + "% + 2px)"; const r = rankIdx(m); if (mk.dataset.r !== String(r)) { mk.dataset.r = r; mk.querySelector("svg").innerHTML = minerInner(r); } } if (dug) dug.style.height = m > 0 ? "calc(" + depthPct(m) + "% + 22px)" : "0"; }
+/* Animación de excavación en la barra de profundidad */
+function digFx(gain) {
+  const sh = $("shaft"), mk = $("mk"); if (!sh || !mk) return;
+  mk.classList.remove("dig", "bump"); void mk.offsetWidth;
+  const y = "calc(" + depthPct(G.m) + "% + 10px)";
+  const tag = document.createElement("div");
+  tag.className = "gain" + (gain ? "" : " no"); tag.textContent = gain ? "+" + gain + " m" : T("roca", "rock");
+  tag.style.top = y; sh.appendChild(tag); setTimeout(() => tag.remove(), 1700);
+  if (!gain) { mk.classList.add("bump"); return; }
+  mk.classList.add("dig");
+  for (let k = 0; k < 8; k++) {
+    const d = document.createElement("i"); d.className = "dirt";
+    d.style.top = y; d.style.setProperty("--dx", (Math.random() * 44 - 22) + "px"); d.style.setProperty("--dy", (-Math.random() * 30 - 6) + "px");
+    d.style.animationDelay = (.5 + Math.random() * .3) + "s";
+    sh.appendChild(d); setTimeout(() => d.remove(), 1700);
+  }
+}
+function countTo(el, from, to) {
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); el.textContent = fmt(v) + " m"; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+
+/* ---------- Minero en pixel art: cambia de equipo según la capa ---------- */
+const RANKS = [
+  ["Aprendiz",      { h: "#6b4a2b", l: null,      v: null,      m: "#8f969b" }],
+  ["Excavador",     { h: "#e07b39", l: null,      v: null,      m: "#9aa3a9" }],
+  ["Minero",        { h: "#f0b429", l: "#fff6a0", v: null,      m: "#a9b2b8" }],
+  ["Minero experto",{ h: "#f0b429", l: "#fff6a0", v: "#d0533a", m: "#b8c0c6" }],
+  ["Capataz",       { h: "#f3e6c8", l: "#fff6a0", v: "#2f8f4e", m: "#c4ccd2" }],
+  ["Maestro minero",{ h: "#c4ccd2", l: "#bfefff", v: "#2f6fde", m: "#e6eef2" }],
+  ["Gran buscador de tesoros", { h: "#ffd76a", l: "#ffffff", v: "#8656c0", m: "#ffd76a" }]
+];
+const FRAME_A = [
+"..........MMMM..",
+".........M..W...",
+"....HHHH....W...",
+"...HHHHHL..W....",
+"...SSSSSS.W.....",
+"...SSESSSSW.....",
+"....SSSS.W......",
+"...BBBBBBW......",
+"..BBVBBVBS......",
+"..BBVBBVB.......",
+"...BBBBBB.......",
+"...PPPPPP.......",
+"...PP..PP.......",
+"...PP..PP.......",
+"..KKK..KKK......",
+"................"];
+const FRAME_B = [
+"................",
+"................",
+"....HHHH........",
+"...HHHHHL.......",
+"...SSSSSS.......",
+"...SSESSS.......",
+"....SSSS........",
+"...BBBBBB.......",
+"..BBVBBVBSWW....",
+"..BBVBBVB...WW..",
+"...BBBBBB.....WM",
+"...PPPPPP....MMM",
+"...PP..PP.....M.",
+"...PP..PP.......",
+"..KKK..KKK......",
+"................"];
+function rankIdx(m) { let i = 0; LAYERS.forEach((l, k) => { if (m >= l[0]) i = k; }); return i; }
+function frameRects(rows, r) {
+  const p = RANKS[r][1], pal = { H: p.h, L: p.l || p.h, S: "#e8b48a", E: "#2a1a10", B: "#4a6fa5", V: p.v || "#4a6fa5", P: "#3a2a20", K: "#1d120b", W: "#a8622b", M: p.m };
+  let out = "";
+  rows.forEach((row, y) => { let x = 0; while (x < 16) { const ch = row[x]; if (ch === ".") { x++; continue; } let w = 1; while (x + w < 16 && row[x + w] === ch) w++; out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="1" fill="' + pal[ch] + '"/>'; x += w; } });
+  if (r >= 6) out += '<rect x="1" y="1" width="1" height="1" fill="#fff6a0"/><rect x="14" y="6" width="1" height="1" fill="#fff6a0"/><rect x="0" y="9" width="1" height="1" fill="#fff6a0"/>';
+  return out;
+}
+function minerSVG(r, cls) { return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges"' + (cls ? ' class="' + cls + '"' : "") + '><g class="fa">' + frameRects(FRAME_A, r) + '</g><g class="fb2">' + frameRects(FRAME_B, r) + "</g></svg>"; }
+function minerInner(r) { return '<g class="fa">' + frameRects(FRAME_A, r) + '</g><g class="fb2">' + frameRects(FRAME_B, r) + "</g>"; }
+function nextRankText(m) { const i = rankIdx(m); return i >= LAYERS.length - 1 ? T("¡Rango máximo!", "Top rank!") : T("Siguiente: ", "Next: ") + rankName(i + 1) + T(" a ", " at ") + fmt(LAYERS[i + 1][0]) + " m"; }
+
+/* ---------- Música de fondo (archivo del juego) ---------- */
+const BGM = { el: null, gain: null, base: .38, t: null };
+function bgmStart() {
+  if (!soundOn()) return;
+  try {
+    if (!BGM.el) {
+      BGM.el = new Audio("musica.mp3"); BGM.el.loop = true; BGM.el.preload = "auto";
+      const c = ac();
+      if (c && c.createMediaElementSource) { const src = c.createMediaElementSource(BGM.el); BGM.gain = c.createGain(); BGM.gain.gain.value = BGM.base; src.connect(BGM.gain); BGM.gain.connect(c.destination); }
+      else BGM.el.volume = BGM.base;
+    }
+    ac(); const p = BGM.el.play(); if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+function bgmStop() { try { BGM.el && BGM.el.pause(); } catch (e) {} }
+function bgmVol(v, secs) {
+  if (!BGM.el) return;
+  if (BGM.gain && SND.ctx) { const g = BGM.gain.gain, t = SND.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + (secs || .3)); }
+  else { try { BGM.el.volume = v; } catch (e) {} }
+}
+function bgmDuck(ms) { bgmVol(.08, .2); clearTimeout(BGM.t); BGM.t = setTimeout(() => bgmVol(BGM.base, 1.2), ms); }
+
+/* ---------- Sonido (generado en el navegador, sin archivos) ---------- */
+const SND = { ctx: null, mus: null, noise: null };
+const soundOn = () => S.sound !== false;
+function ac() {
+  if (!soundOn()) return null;
+  try { if (!SND.ctx) SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (SND.ctx.state === "suspended") SND.ctx.resume(); return SND.ctx; } catch (e) { return null; }
+}
+function noiseBuf(c) { if (SND.noise) return SND.noise; const b = c.createBuffer(1, c.sampleRate * .5, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return SND.noise = b; }
+function env(c, node, t, peak, dur) { const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + dur); node.connect(g); g.connect(c.destination); return g; }
+function strike(t, rock) {
+  const c = SND.ctx; if (!c) return;
+  const n = c.createBufferSource(); n.buffer = noiseBuf(c);
+  const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = rock ? 3200 : 700; f.Q.value = rock ? 3 : .8;
+  n.connect(f); env(c, f, t, rock ? .5 : .8, rock ? .12 : .18); n.start(t); n.stop(t + .25);
+  const o = c.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(rock ? 220 : 140, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+  env(c, o, t, .6, .14); o.start(t); o.stop(t + .2);
+  if (rock) [1870, 2790, 4100].forEach((fr, i) => { const p = c.createOscillator(); p.type = "triangle"; p.frequency.value = fr; env(c, p, t, .18 / (i + 1), .5); p.start(t); p.stop(t + .55); });
+}
+function digSound(rock) { const c = ac(); if (!c) return; const t = c.currentTime + .2; for (let i = 0; i < 3; i++) strike(t + i * .3, rock && i === 2); }
+function clank() { const c = ac(); if (!c) return; strike(c.currentTime + .01, true); }
+function chime(gem) {
+  const c = ac(); if (!c) return; const t = c.currentTime;
+  (gem ? [1318.5, 1568, 1975.5, 2637] : [784, 1046.5]).forEach((fr, i) => { const o = c.createOscillator(); o.type = "sine"; o.frequency.value = fr; env(c, o, t + i * .09, .22, .6); o.start(t + i * .09); o.stop(t + i * .09 + .7); });
+}
+
+/* Música del resultado final según la capa alcanzada */
+function tone(c, out, t, fr, dur, type, vol) { const o = c.createOscillator(); o.type = type || "triangle"; o.frequency.value = fr; const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05); }
+function shimmer(c, out, t, n) { for (let i = 0; i < n; i++) tone(c, out, t + i * .06, 1800 + Math.random() * 2600, .35, "sine", .09); }
+function drumRoll(c, out, t, dur) { for (let x = 0; x < dur; x += .05) { const n = c.createBufferSource(); n.buffer = noiseBuf(c); const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; const g = c.createGain(); const v = .05 + .25 * x / dur; g.gain.setValueAtTime(.0001, t + x); g.gain.exponentialRampToValueAtTime(v, t + x + .005); g.gain.exponentialRampToValueAtTime(.0001, t + x + .045); n.connect(f); f.connect(g); g.connect(out); n.start(t + x); n.stop(t + x + .05); } }
+function resultMusic(li, any) {
+  const c = ac(); if (!c) return; const t = c.currentTime + .05;
+  const out = c.createGain(); out.gain.value = .55; out.connect(c.destination);
+  const C = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+  if (!any) { [440, 392, 349.23, 329.63].forEach((f, i) => tone(c, out, t + i * .38, f, .5, "triangle", .22)); tone(c, out, t, 110, 1.8, "sine", .25); return; }
+  let s = t;
+  if (li >= 4) { drumRoll(c, out, t, .9); s = t + .95; }
+  const arp = [C[0], C[2], C[4], C[7]];
+  arp.forEach((f, i) => tone(c, out, s + i * .12, f, .35, "triangle", .25));
+  const end = s + .5;
+  if (li >= 2) {
+    const chord = li >= 4 ? [261.63, 523.25, 659.25, 783.99, 1046.5] : [261.63, 523.25, 659.25, 783.99];
+    const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = li >= 4 ? 2600 : 1600; lp.connect(out);
+    chord.forEach(f => tone(c, lp, end, f, li >= 4 ? 2.2 : 1.4, li >= 4 ? "sawtooth" : "triangle", .09));
+    tone(c, out, end, 130.81, 1.8, "sine", .3);
+  }
+  if (li >= 4) [783.99, 880, 1046.5, 1318.51].forEach((f, i) => tone(c, out, end + .5 + i * .1, f, .4, "square", .07));
+  if (li >= 6) [1046.5, 1318.51, 1567.98, 2093].forEach((f, i) => tone(c, out, end + 1 + i * .09, f, .6, "sine", .18));
+  shimmer(c, out, s + .3, 8 + li * 3);
+}
+function gemSound() { const c = ac(); if (!c) return; const t = c.currentTime + .02; const out = c.createGain(); out.gain.value = .6; out.connect(c.destination); shimmer(c, out, t, 14); [1318.51, 1661.22, 1975.53, 2637.02].forEach((f, i) => tone(c, out, t + .15 + i * .08, f, .7, "sine", .2)); tone(c, out, t + .5, 659.25, 1.1, "triangle", .15); }
+/* Presentación de la joya escondida durante el juego */
+function gemShow(name) {
+  if (REDUCE) return;
+  const card = document.querySelector(".qcard"), st = document.createElement("div");
+  st.className = "stage gemshow"; st.setAttribute("aria-hidden", "true");
+  st.innerHTML = '<div class="gs"><svg viewBox="0 0 100 80"><path d="M25 4h50l21 22-46 50L4 26z" fill="#bfefff" stroke="rgba(255,255,255,.7)" stroke-width="2"/><path d="M25 4l10 22h30l10-22M4 26h92M35 26l15 50 15-50" fill="none" stroke="rgba(40,90,120,.45)" stroke-width="2"/><path d="M25 4h50l-10 22H35z" fill="rgba(255,255,255,.5)"/></svg><b>' + T("¡Joya escondida!", "Hidden gem!") + '</b><small>' + esc(name) + '</small></div>';
+  card.appendChild(st); gemSound(); setTimeout(() => st.remove(), 1750);
+}
+/* Música de suspenso: un bajo sostenido, notas en tono menor y un tic que se acelera al final */
+function startMusic() {
+  stopMusic(); const c = ac(); if (!c || !G) return;
+  const out = c.createGain(); out.gain.value = .5; out.connect(c.destination);
+  let next = c.currentTime + .1, beat = 0;
+  const iv = setInterval(() => {
+    if (!G || G.answered) return;
+    const left = SECS - (Date.now() - G.t0) / 1000;
+    if (left > 10) { next = c.currentTime + .1; return; }
+    const per = left > 5 ? .5 : .25;
+    while (next < c.currentTime + .2) {
+      const k = c.createOscillator(); k.type = "square"; k.frequency.value = beat % 2 ? 1200 : 1600;
+      const kg = c.createGain(); kg.gain.setValueAtTime(.0001, next); kg.gain.exponentialRampToValueAtTime(left > 5 ? .1 : .16, next + .002); kg.gain.exponentialRampToValueAtTime(.0001, next + .04);
+      k.connect(kg); kg.connect(out); k.start(next); k.stop(next + .06); beat++; next += per;
+    }
+  }, 60);
+  SND.mus = { out, iv };
+}
+function stopMusic() {
+  const m = SND.mus; if (!m) return; SND.mus = null; clearInterval(m.iv);
+  try { m.out.disconnect(); } catch (e) {}
+}
+function paintSnd() { const on = soundOn(); $("sndWave").toggleAttribute("hidden", !on); $("sndOff").toggleAttribute("hidden", on); ["snd", "snd2"].forEach(id => { $(id).setAttribute("aria-pressed", on); $(id).setAttribute("aria-label", on ? T("Sonido y música encendidos", "Sound and music on") : T("Sonido y música apagados", "Sound and music off")); }); $("snd2").querySelector(".w").toggleAttribute("hidden", !on); $("snd2").querySelector(".x").toggleAttribute("hidden", on); }
+
+/* Animación grande del pico al terminar cada respuesta */
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stage(ok) {
+  if (REDUCE) return;
+  const card = document.querySelector(".qcard"), old = card.querySelector(".stage"); if (old) old.remove();
+  const st = document.createElement("div"); st.className = "stage"; st.setAttribute("aria-hidden", "true");
+  const r = rankIdx(G.m);
+  st.innerHTML = '<svg class="big8" viewBox="0 0 24 22" shape-rendering="crispEdges"><g transform="translate(2 0)">' + minerInner(r) + '</g>' +
+    (ok ? '<rect x="10" y="17" width="14" height="5" fill="#8a5a33"/><rect x="12" y="16" width="10" height="1" fill="#8a5a33"/><rect x="14" y="15" width="6" height="1" fill="#a7774a"/>'
+        : '<rect x="10" y="17" width="14" height="5" fill="#6d665f"/><rect x="13" y="14" width="7" height="3" fill="#8f9599"/><rect x="14" y="13" width="4" height="1" fill="#b8c0c6"/><g class="spark"><rect x="12" y="11" width="1" height="1" fill="#ffd76a"/><rect x="20" y="12" width="1" height="1" fill="#ffd76a"/><rect x="17" y="10" width="1" height="1" fill="#fff"/></g>') +
+    '<rect x="0" y="21" width="24" height="1" fill="#3a2618"/></svg>';
+  for (let k = 0; k < 10; k++) { const d = document.createElement("i"); d.className = "chip" + (ok ? "" : " rk"); d.style.setProperty("--dx", (Math.random() * 160 - 60) + "px"); d.style.setProperty("--dy", (-Math.random() * 90 - 20) + "px"); d.style.animationDelay = (.22 + Math.floor(k / 4) * .3) + "s"; st.appendChild(d); }
+  card.appendChild(st); setTimeout(() => st.remove(), 1500);
+}
+/* Aviso de subida de rango */
+function levelUp(r) {
+  const el = $("lvl"); el.innerHTML = minerSVG(r) + T("¡Nuevo rango!", "New rank!") + "<br>" + esc(rankName(r)) + "<small>" + T("Capa ", "Layer: ") + esc(layerName(r)) + " · " + esc(gemName(r)) + "</small>";
+  el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 2300);
+  const c = ac(); if (c) { const t = c.currentTime + .05; [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => { const o = c.createOscillator(); o.type = "square"; o.frequency.value = f; const g = c.createGain(); g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.12, t + i * .08 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + .18); o.connect(g); g.connect(c.destination); o.start(t + i * .08); o.stop(t + i * .08 + .2); }); }
+}
+
+/* ---------- Juego ---------- */
+let G = null, tick = null, typedLast = "";
+function show(id) { if (id !== "game") stopMusic(); ["home", "pick", "game", "end"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); snap(); }
+function start(type, qs, label, saveKey) {
+  if (!qs.length) return;
+  G = { type, label, saveKey, qs, i: 0, m: 0, res: [], picks: [], hits: [], seed: JSON.stringify(label) + Date.now() };
+  drawShaft(); show("game"); ask();
+}
+function pipStyle(k) { if (k > G.i || (k === G.i && G.res.length <= k)) return k === G.i ? ' class="now"' : ""; const v = G.res[k]; if (G.type === "joya") return ' style="background:' + TCOL[v] + '"'; return v ? ' class="ok"' : ' class="no"'; }
+function paintMC() {
+  const q = Q[G.qs[G.i]], t = qT(G.qs[G.i]);
+  $("qText").textContent = t[0];
+  $("qRef").textContent = refOf(q[0]) + " · " + DIFF[isEN() ? "en" : "es"][q[1]];
+  if (!G.answered) $("opts").innerHTML = G.perm.map((p, k) => '<button data-k="' + k + '">' + esc(t[p]) + "</button>").join("");
+}
+function ask() {
+  const joya = G.type === "joya";
+  $("opts").hidden = joya; $("free").hidden = !joya; $("tierbox").hidden = true;
+  if (joya) {
+    const q = J[G.qs[G.i]];
+    $("qText").textContent = jP(G.qs[G.i]);
+    $("qRef").textContent = bookName(q.b) + " · " + q.a.length + T(" respuestas correctas", " correct answers");
+    $("ans").value = ""; $("ans").disabled = false; G.tries = [];
+    $("free").querySelectorAll("button").forEach(b => b.disabled = false);
+    setTimeout(() => { try { $("ans").focus({ preventScroll: true }); } catch (e) {} }, 50);
+  } else {
+    const q = Q[G.qs[G.i]];
+    G.perm = shuffle([1, 2, 3, 4], rng(G.seed + G.i));
+    paintMC();
+  }
+  $("pips").innerHTML = G.qs.map((_, k) => "<i" + pipStyle(k) + "></i>").join("");
+  $("qCount").textContent = (G.i + 1) + T(" de ", " of ") + G.qs.length;
+  $("gDepth").textContent = fmt(G.m) + " m";
+  $("gLayer").textContent = layerName(rankIdx(G.m)) + " · " + gemName(rankIdx(G.m));
+  $("fb").textContent = ""; $("fb").className = "fb"; $("btnNext").hidden = true;
+  moveMarker(G.m);
+  G.t0 = Date.now(); G.answered = false;
+  clearInterval(tick);
+  startMusic();
+  tick = setInterval(() => { const left = SECS - (Date.now() - G.t0) / 1000; $("tBar").style.width = Math.max(0, left / SECS * 100) + "%"; $("tBar").parentNode.classList.toggle("hurry", left <= 5); if (left <= 0) { if (G.type === "joya") answerJoya(true); else answer(-1); } }, 100);
+  snap();
+}
+function afterAnswer(gain, gem) {
+  stopMusic(); stage(gain > 0); digSound(!gain);
+  const me = G, wait = REDUCE ? 0 : (gem ? 2600 : 1150);
+  if (gem && !REDUCE) setTimeout(() => { if (G === me) gemShow(jA(G.qs[G.i], G.hits[G.hits.length - 1])); }, 1100);
+  $("fb").style.visibility = "hidden";
+  snap();
+  setTimeout(() => {
+    if (G !== me) return;
+    $("fb").style.visibility = "";
+    if (gain && !gem) chime(false);
+    if (gain && rankIdx(G.m) > rankIdx(G.m - gain)) setTimeout(() => { if (G === me) levelUp(rankIdx(G.m)); }, 700);
+    countTo($("gDepth"), G.m - gain, G.m); $("gLayer").textContent = layerName(rankIdx(G.m)) + " · " + gemName(rankIdx(G.m)); moveMarker(G.m); digFx(gain);
+    $("pips").innerHTML = G.qs.map((_, k) => "<i" + pipStyle(k) + "></i>").join("");
+    $("btnNext").hidden = false; $("btnNext").textContent = G.i + 1 < G.qs.length ? T("Siguiente", "Next") : T("Ver resultado", "See result");
+    $("btnNext").focus({ preventScroll: true });
+  }, wait);
+}
+function answer(k) {
+  if (G.answered) return; G.answered = true; clearInterval(tick);
+  const q = Q[G.qs[G.i]], t = qT(G.qs[G.i]), right = t[1];
+  const left = Math.max(0, SECS - (Date.now() - G.t0) / 1000);
+  const ok = k >= 0 && G.perm[k] === 1;
+  $("opts").querySelectorAll("button").forEach((b, j) => { b.disabled = true; if (G.perm[j] === 1) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+  let gain = 0;
+  if (ok) { const base = 100 * q[1]; gain = base + Math.round(base * .5 * left / SECS); G.m += gain; }
+  G.res.push(ok ? 1 : 0); G.picks.push(k >= 0 ? G.perm[k] : 0);
+  $("fb").textContent = ok ? T("¡Correcto! Excavaste " + gain + " m más.", "Correct! You dug " + gain + " m deeper.") : (k < 0 ? T("Se acabó el tiempo. La respuesta era: ", "Time's up. The answer was: ") + right : T("Golpeaste roca. La respuesta era: ", "You hit rock. The answer was: ") + right);
+  $("fb").className = ok ? "fb" : "fb bad";
+  afterAnswer(gain);
+}
+function chip(a) { return '<span><i style="background:' + TCOL[a[1]] + '"></i>' + esc(jA(a.qi, a.k)) + "</span>"; }
+function paintTierbox() {
+  const qi = G.qs[G.i], q = J[qi], hk = G.hits[G.i], a = hk >= 0 ? q.a[hk] : null, t = a ? a[1] : 0;
+  const rare = q.a.filter(x => x !== a).sort((x, y) => y[1] - x[1]).slice(0, 6);
+  const groups = [5, 4, 3, 2, 1].map(r => { const l = q.a.filter(x => x[1] === r); return l.length ? "<p><b>" + tierName(r) + ":</b> " + l.map(x => esc(jA(qi, x.k))).join(", ") + "</p>" : ""; }).join("");
+  $("tierbox").innerHTML = (a ? '<span class="tier" style="background:' + TCOL[t] + '">' + (t === 5 ? "💎 " : "") + esc(jA(qi, a.k)) + " · " + tierName(t) + "</span>" : "") +
+    "<p>" + T("Respuestas más raras:", "Rarest answers:") + "</p><div class=\"chips\">" + rare.map(chip).join("") + "</div>" +
+    "<details><summary>" + T("Ver las " + q.a.length + " respuestas", "See all " + q.a.length + " answers") + "</summary>" + groups + "</details>";
+}
+function answerJoya(timeout) {
+  if (G.answered) return; G.answered = true;
+  const q = J[G.qs[G.i]], typed = $("ans").value.trim();
+  const a = matchAnswer(typed, q), t = a ? a[1] : 0, gain = PTS[t] * MPP;
+  /* Si la respuesta no vale y aún queda tiempo, se puede intentar otra */
+  if (!a && !timeout && typed) {
+    G.answered = false;
+    G.tries = (G.tries || []).concat(typed);
+    $("fb").textContent = T("«" + typed + "» no está entre las respuestas. Intenta con otra antes de que se acabe el tiempo.", "“" + typed + "” is not one of the answers. Try another before time runs out.");
+    $("fb").className = "fb bad";
+    clank(); $("ans").value = ""; $("ans").classList.remove("shake"); void $("ans").offsetWidth; $("ans").classList.add("shake");
+    try { $("ans").focus({ preventScroll: true }); } catch (e) {}
+    return;
+  }
+  clearInterval(tick);
+  if (!typed && G.tries && G.tries.length) typedLast = G.tries[G.tries.length - 1];
+  G.m += gain; G.res.push(t); G.picks.push(typed || typedLast); G.hits.push(a ? a.k : -1); typedLast = ""; G.tries = [];
+  $("ans").disabled = true; $("free").querySelectorAll("button").forEach(b => b.disabled = true);
+  const rare = q.a.filter(x => x !== a).sort((x, y) => y[1] - x[1]).slice(0, 6);
+  G.lastTier = t; paintTierbox();
+  $("tierbox").hidden = false;
+  if (a) { $("fb").textContent = (t === 5 ? T("¡Encontraste una joya escondida! ", "You found a hidden gem! ") : t >= 3 ? T("¡Buena excavación! ", "Great dig! ") : T("Correcto. ", "Correct. ")) + "+" + PTS[t] + T(" puntos · ", " points · ") + gain + " m"; $("fb").className = "fb"; }
+  else { $("fb").textContent = timeout ? T("Se acabó el tiempo.", "Time's up.") : T("Pasaste esta pregunta.", "You skipped this question."); $("fb").className = "fb bad"; }
+  afterAnswer(gain, t === 5);
+}
+function next() { G.i++; if (G.i < G.qs.length) ask(); else finish(); }
+function finish() {
+  clearInterval(tick); stopMusic();
+  const store = G.type === "joya" ? S.joyas : S.played;
+  if (G.saveKey && !store[G.saveKey]) store[G.saveKey] = { m: G.m, r: G.res, q: G.qs, p: G.picks, h: G.hits };
+  S.best = Math.max(S.best || 0, G.m); save();
+  showResult(Object.assign({}, G, { fresh: true }));
+}
+function showResult(R) {
+  const joya = R.type === "joya", res = R.res, tot = res.length;
+  const n = res.filter(x => x > 0).length, need = Math.ceil(tot * 5 / 7), found = n >= need;
+  const gems = res.filter(x => x === 5).length;
+  $("rTitle").textContent = labelOf(R);
+  $("rMeters").textContent = fmt(R.m) + " m";
+  const L = layerAt(R.m), li = LAYERS.indexOf(L), any = R.m > 0;
+  $("rCapa").textContent = T("Capa: ", "Layer: ") + layerName(li);
+  $("rRankIcon").innerHTML = minerInner(rankIdx(R.m)); $("rRank").textContent = T("Rango: ", "Rank: ") + rankName(rankIdx(R.m));
+  $("rGem").style.display = any ? "block" : "none";
+  const gw = $("rGemWrap"); gw.style.display = any ? "block" : "none"; gw.classList.remove("anim"); void gw.offsetWidth; gw.classList.add("anim"); gw.style.setProperty("--gc", L[4]);
+  const hd = $("rHead"); hd.classList.remove("reveal"); void hd.offsetWidth; hd.classList.add("reveal");
+  if (R.fresh) { bgmDuck(5000); setTimeout(() => resultMusic(li, any), 150); }
+  $("rGemFill").setAttribute("fill", L[4]);
+  $("rHead").textContent = any ? T("¡Encontraste " + L[5] + " " + L[3].toLowerCase() + "!", "You found " + LAYER_EN[li][2] + " " + LAYER_EN[li][1].toLowerCase() + "!") : T("No encontraste ninguna piedra", "You found no stone");
+  $("rPiece").textContent = found ? T("También ganaste una pieza del tesoro de la semana.", "You also won a piece of this week's treasure.") : "";
+  $("rGems").innerHTML = LAYERS.map((l, k) => '<div class="' + (any && k <= li ? "on" : "") + (any && k === li ? " now" : "") + '"><svg viewBox="0 0 100 80"><path d="M25 4h50l21 22-46 50L4 26z" fill="' + l[4] + '" stroke="rgba(0,0,0,.3)" stroke-width="3"/><path d="M4 26h92" stroke="rgba(255,255,255,.6)" stroke-width="4"/></svg>' + gemName(k) + "</div>").join("");
+  const pts = res.reduce((s, x) => s + PTS[x], 0);
+  $("rSub").textContent = joya
+    ? T(n + " de " + tot + " respuestas válidas · " + pts + " puntos" + (gems ? " · " + gems + (gems === 1 ? " joya escondida" : " joyas escondidas") : "") + (found ? "" : ". Con " + need + " válidas ganas la pieza de la semana."),
+        n + " of " + tot + " valid answers · " + pts + " points" + (gems ? " · " + gems + (gems === 1 ? " hidden gem" : " hidden gems") : "") + (found ? "" : ". With " + need + " valid you win this week's piece."))
+    : T(n + " de " + tot + " correctas" + (found ? "" : ". Con " + need + " correctas ganas la pieza de la semana."), n + " of " + tot + " correct" + (found ? "" : ". With " + need + " correct you win this week's piece."));
+  $("rGrid").innerHTML = res.map(x => joya ? '<i style="background:' + TCOL[x] + '"></i>' : '<i class="' + (x ? "ok" : "") + '"></i>').join("");
+  $("rLegend").hidden = !joya;
+  $("rLegend").innerHTML = [1, 2, 3, 4, 5].map(t => '<span><i style="background:' + TCOL[t] + '"></i>' + tierName(t) + "</span>").join("");
+  const txt = T("Tesoro Escondido", "Hidden Treasure") + " · Plan ECO\n" + labelOf(R) + "\n⛏️ " + fmt(R.m) + " m · " + T("capa ", "layer: ") + layerName(li).toLowerCase() + (R.m > 0 ? " · " + gemName(li) : "") + "\n" + n + "/" + tot + " " + res.map(x => joya ? TEMO[x] : (x ? "🟨" : "🟫")).join("") + (found ? " 💰" : "");
+  $("btnCopy").onclick = () => { navigator.clipboard.writeText(txt).then(() => { $("btnCopy").textContent = T("¡Copiado!", "Copied!"); setTimeout(() => $("btnCopy").textContent = D.copy[isEN() ? 1 : 0], 1800); }, () => { $("btnCopy").textContent = T("No se pudo copiar", "Could not copy"); }); };
+  $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+  $("rList").innerHTML = R.qs.map((qi, k) => {
+    if (joya) {
+      const q = J[qi], t = res[k], top = q.a.filter(x => x[1] >= 4).map(x => jA(qi, x.k)).slice(0, 4);
+      const h = R.hits && R.hits[k], hit = typeof h === "number" ? (h >= 0 ? jA(qi, h) : "") : (h || "");
+      return '<div class="rv ' + (t ? "ok" : "no") + '"><b>' + esc(jP(qi)) + "</b><span>" + (t ? T("Tú: ", "You: ") + esc(R.picks[k]) + ' → <em style="color:' + TCOL[t] + '">' + esc(hit) + " · " + tierName(t) + "</em>" : (R.picks[k] ? T("Tú: «" + esc(R.picks[k]) + "» no era válida", "You: “" + esc(R.picks[k]) + "” was not valid") : T("Sin respuesta", "No answer"))) + (top.length ? T(" · Joyas: ", " · Gems: ") + esc(top.join(", ")) : "") + "</span></div>";
+    }
+    const q = Q[qi], tt = qT(qi), p = R.picks && R.picks[k], pick = typeof p === "number" ? (p ? tt[p] : "") : (p || "");
+    return '<div class="rv ' + (res[k] ? "ok" : "no") + '"><b>' + esc(tt[0]) + "</b><span>" + esc(tt[1]) + (res[k] ? "" : (pick ? T(" · tú: ", " · you: ") + esc(pick) : T(" · sin respuesta", " · no answer"))) + " · " + esc(refOf(q[0])) + "</span></div>";
+  }).join("");
+  G = Object.assign({}, R, { kind: "end", fresh: false });
+  show("end");
+}
+
+/* ---------- Elegir libro o semana ---------- */
+function pickBook() {
+  const A = avail(), mcBooks = [];
+  A.forEach(q => { const b = bookOf(q[0]); if (!mcBooks.includes(b)) mcBooks.push(b); });
+  const qs = T(" preguntas", " questions");
+  $("pkTitle").textContent = T("Por libro", "By book"); $("pkSub").textContent = T("Escoge cómo quieres jugar.", "Choose how you want to play.");
+  $("pkList").innerHTML = "<h3>" + T("Joyas escondidas", "Hidden gems") + "</h3><p class=\"sub\">" + T("Respuesta libre: las menos conocidas valen más. Abierto aunque no hayas leído el libro.", "Free answer: the less known are worth more. Open even if you haven't read the book.") + "</p>" +
+    joyaBooks().map(b => '<button data-joya="' + esc(b) + '">' + esc(bookName(b)) + "<span>" + J.filter(q => q.b === b).length + qs + "</span></button>").join("") +
+    "<h3>" + T("Preguntas de la lectura", "Reading questions") + "</h3><p class=\"sub\">" + T("Opción múltiple de lo que ya leíste.", "Multiple choice from what you've read.") + "</p>" +
+    (mcBooks.map(b => '<button data-book="' + esc(b) + '">' + esc(bookName(b)) + "<span>" + A.filter(q => bookOf(q[0]) === b).length + qs + "</span></button>").join("") || "<p class=\"sub\">" + T("Aún no hay libros leídos.", "No books read yet.") + "</p>");
+  G = { kind: "pick", mode: "book" }; show("pick");
+}
+function pickWeek() {
+  const A = avail(), weeks = [];
+  A.forEach(q => { const w = Math.floor(q[0] / 7); if (!weeks.includes(w)) weeks.push(w); });
+  weeks.sort((a, b) => a - b);
+  $("pkTitle").textContent = T("Por semana", "By week"); $("pkSub").textContent = T("Diez preguntas de opción múltiple de las lecturas de esa semana.", "Ten multiple-choice questions from that week's readings.");
+  $("pkList").innerHTML = weeks.map(w => '<button data-week="' + w + '">' + T("Semana ", "Week ") + (w + 1) + "<span>" + esc(refOf(w * 7) + T(" a ", " to ") + refOf(Math.min(w * 7 + 6, PLAN.length - 1))) + "</span></button>").join("");
+  G = { kind: "pick", mode: "week" }; show("pick");
+}
+
+/* Cambiar de idioma en cualquier pantalla */
+function setLang(l) {
+  S.lang = l; save(); applyLang(); renderHome(); paintSnd();
+  if (!$("pick").hidden && G && G.kind === "pick") { G.mode === "week" ? pickWeek() : pickBook(); }
+  else if (!$("end").hidden && G && G.kind === "end") { const keep = $("end").scrollTop; showResult(Object.assign({}, G, { fresh: false })); }
+  else if (!$("game").hidden && G && G.qs) {
+    if (G.type === "joya") { $("qText").textContent = jP(G.qs[G.i]); $("qRef").textContent = bookName(J[G.qs[G.i]].b) + " · " + J[G.qs[G.i]].a.length + T(" respuestas correctas", " correct answers"); if (G.answered) paintTierbox(); }
+    else { paintMC(); if (G.answered) { const t = qT(G.qs[G.i]); $("opts").querySelectorAll("button").forEach((b, j) => b.textContent = t[G.perm[j]]); } }
+    $("qCount").textContent = (G.i + 1) + T(" de ", " of ") + G.qs.length;
+    $("gLayer").textContent = layerName(rankIdx(G.m)) + " · " + gemName(rankIdx(G.m));
+    if (!$("btnNext").hidden) $("btnNext").textContent = G.i + 1 < G.qs.length ? T("Siguiente", "Next") : T("Ver resultado", "See result");
+  }
+}
+$("langBtn").onclick = () => setLang(isEN() ? "es" : "en");
+
+/* ---------- Eventos ---------- */
+const dayLabel = (kind) => ({ k: kind, p: practice, d: today });
+const LBL = { joya: ["Joyas del día", "Daily gems"], mc: ["Preguntas de la lectura", "Reading questions"], pj: ["Práctica · Joyas", "Practice · Gems"], pm: ["Práctica · Lectura", "Practice · Reading"] };
+function labelOf(R) {
+  const l = R.label; if (!l || typeof l === "string") return l || "";
+  if (l.b) return (l.j ? T("Joyas · ", "Gems · ") : "") + bookName(l.b);
+  if (l.w !== undefined) return T("Semana ", "Week ") + (l.w + 1);
+  const base = LBL[l.k] ? LBL[l.k][isEN() ? 1 : 0] : "";
+  return (l.p && (l.k === "joya" || l.k === "mc") ? T("Práctica · ", "Practice · ") : "") + base + (l.d ? " · " + fecha(l.d) : "");
+}
+$("btnJoya").onclick = () => {
+  const d = S.joyas[today];
+  if (d) showResult({ type: "joya", label: dayLabel("joya"), m: d.m, res: d.r, qs: d.q, picks: d.p || [], hits: d.h || [] });
+  else start("joya", joyaDaily(today), dayLabel("joya"), practice ? null : today);
+};
+$("btnDaily").onclick = () => {
+  const d = S.played[today];
+  if (d) showResult({ type: "mc", label: dayLabel("mc"), m: d.m, res: d.r, qs: d.q, picks: d.p || [] });
+  else start("mc", dailySet(today), dayLabel("mc"), practice ? null : today);
+};
+$("btnReplay").onclick = () => { const r = rng(String(Date.now())); if (r() < .5) start("joya", joyaDaily(String(Date.now())), { k: "pj" }, null); else start("mc", dailySet(String(Date.now())), { k: "pm" }, null); };
+$("btnBook").onclick = pickBook;
+$("btnWeek").onclick = pickWeek;
+$("pkList").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.joya) { const list = J.filter(q => q.b === b.dataset.joya); start("joya", shuffle(list, rng(b.dataset.joya + Date.now())).slice(0, 7).map(q => J.indexOf(q)), { b: b.dataset.joya, j: 1 }, null); }
+  else if (b.dataset.book) { const list = avail().filter(q => bookOf(q[0]) === b.dataset.book); start("mc", roundSet(list, 10, b.dataset.book + Date.now()), { b: b.dataset.book }, null); }
+  else { const w = +b.dataset.week; const list = avail().filter(q => Math.floor(q[0] / 7) === w); start("mc", roundSet(list, 10, "w" + w + Date.now()), { w: w }, null); }
+};
+$("opts").onclick = e => { const b = e.target.closest("button"); if (b) answer(+b.dataset.k); };
+$("free").onsubmit = e => { e.preventDefault(); answerJoya(false); };
+$("btnPass").onclick = () => { $("ans").value = ""; answerJoya(false); };
+$("btnNext").onclick = next;
+function toggleSound() { S.sound = !soundOn(); save(); paintSnd(); if (soundOn()) { bgmStart(); if (G && !G.answered && !$("game").hidden) startMusic(); } else { stopMusic(); bgmStop(); } }
+$("snd").onclick = toggleSound; $("snd2").onclick = toggleSound;
+/* La música empieza con el primer toque (los navegadores no permiten sonar antes) */
+document.addEventListener("click", e => { if (!e.target.closest(".snd")) bgmStart(); }, true);
+$("btnQuit").onclick = () => { clearInterval(tick); stopMusic(); G = null; renderHome(); show("home"); };
+document.querySelectorAll("[data-home]").forEach(b => b.onclick = () => { G = null; renderHome(); show("home"); });
+$("unlockAll").onchange = e => { S.unlock = e.target.checked; save(); renderHome(); };
+document.addEventListener("keydown", e => { if ($("game").hidden || !G || G.answered || G.type !== "mc") return; const k = "1234".indexOf(e.key); if (k >= 0) answer(k); });
+
+/* Mantener una partida en curso si la página se recarga */
+function snap() { try { window.claude?.hot?.snapshot(() => ({ G: G && G.kind !== "pick" ? G : null })); } catch (e) {} }
+function boot(d) {
+  applyLang(); renderHome(); paintSnd();
+  const g = d && d.G;
+  if (g && g.kind === "end") showResult(g);
+  else if (g && g.qs && g.type && g.i < g.qs.length) { if (g.res.length > g.i) g.i++; G = g; if (G.i >= G.qs.length) { finish(); return; } drawShaft(); show("game"); ask(); }
+  else show("home");
+}
+try { window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}); } catch (e) { boot({}); }
+}
+</script>
+</body>
+</html>
