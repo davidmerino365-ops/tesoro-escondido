@@ -233,7 +233,7 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:12px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
 </style>
-<div id="scene" aria-hidden="true"><div class="scWrap" id="scWrap"><img id="scImg" src="img/excavacion.webp" alt=""><div class="trail" id="trail"></div><img id="niko" class="niko" src="img/niko_0.webp" alt=""></div><div class="scShade"></div></div>
+<div id="scene" aria-hidden="true"><div class="scWrap" id="scWrap"><img id="scImg" src="img/excavacion.webp" alt=""><div class="trail" id="trail"></div><div id="niko" class="niko spr"></div></div><div class="scShade"></div></div>
 <div id="endBg" aria-hidden="true"></div>
 <section id="game" class="wrap" hidden>
   <div class="shaft" id="shaft" aria-hidden="true"></div>
@@ -320,7 +320,7 @@ details.pastor summary{cursor:pointer;min-height:44px;display:flex;align-items:c
     <div class="capa" id="rCapa">Capa: Tierra</div>
     <div class="rrank"><span id="rRank">Aprendiz</span></div>
     <div class="finale">
-      <div class="nikoHold"><img class="bigMiner" id="rMiner" src="img/niko_0.webp" alt="">
+      <div class="nikoHold"><img class="bigMiner" id="rMiner" src="img/nikohold_0.webp" alt="">
       <div class="gemWrap" id="rGemWrap">
     <img class="gemBig" id="rGem" src="img/gem_0.webp" alt="">
       <i class="spk" style="left:4%;top:18%"></i><i class="spk" style="left:84%;top:8%;animation-delay:.5s"></i><i class="spk" style="left:88%;top:62%;animation-delay:1s"></i><i class="spk" style="left:10%;top:70%;animation-delay:1.3s"></i><i class="spk" style="left:48%;top:-6%;animation-delay:.8s"></i>
@@ -486,6 +486,11 @@ header h1,.verse,.brand{text-shadow:2px 2px 0 #000}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;background:rgba(29,18,11,.92);padding:12px;color:var(--sand);font-size:20px;line-height:1.2;counter-increment:st}
 .steps li i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;background:var(--gold);color:var(--ink);font:16px var(--px);box-shadow:inset -3px -3px 0 #b57c12,inset 3px 3px 0 #ffe28f}
 .steps li b{display:block;font:9px/1.6 var(--px);color:var(--gold2);margin-bottom:4px}
+.steps li.howMain{border:3px solid var(--gold)}
+.howK{margin:10px 0 6px;color:var(--gold2)}
+.howQ{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;background:rgba(243,230,200,.08);padding:8px;margin-top:6px}
+.howQ span{font-size:22px;line-height:1}
+.howQ em{display:block;font-style:normal;font:8px/1.6 var(--px);color:var(--gold);margin-bottom:2px}
 .herodig .fa{animation:fa .5s steps(1) infinite}.herodig .fb2{animation:fb2 .5s steps(1) infinite}
 #rkIcon .fb2,.lvl svg .fb2{display:none}
 .gemshow b{font:13px var(--px);line-height:1.6}
@@ -498,11 +503,12 @@ header h1,.verse,.brand{text-shadow:2px 2px 0 #000}
 body.modern::after{display:none}
 body.modern #bg{display:none}
 body.modern > header{display:none}
-body.mgame #scene{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;background:#140d08}
+body.mgame #scene{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#7aa3d2 0,#adc4d8 30vh,#140d08 30vh)}
 .scWrap{position:absolute;left:50%;top:0;width:min(100vw,560px);transform:translateY(0);margin-left:calc(min(100vw,560px) / -2);transition:transform 1.1s cubic-bezier(.3,.8,.2,1)}
 #scImg{display:block;width:100%;height:auto}
-.trail{position:absolute;left:46.5%;width:7%;top:6%;height:0;background:linear-gradient(rgba(255,215,106,0),rgba(255,200,90,.28) 30%,rgba(255,220,130,.55));filter:blur(3px);mix-blend-mode:screen;transition:height 1.1s cubic-bezier(.3,.8,.2,1);border-radius:0 0 20px 20px}
-.niko{position:absolute;left:50%;width:clamp(56px,17%,96px);transform:translateX(-50%);transform-origin:50% 90%;transition:top 1.1s cubic-bezier(.3,.8,.2,1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,210,120,.35));animation:nbob 2.4s ease-in-out infinite}
+.trail{position:absolute;left:46%;width:8.5%;top:6%;height:0;background:linear-gradient(rgba(255,215,106,0),rgba(255,200,90,.28) 30%,rgba(255,220,130,.55));filter:blur(3px);mix-blend-mode:screen;transition:height 1.1s cubic-bezier(.3,.8,.2,1);border-radius:0 0 20px 20px}
+.spr{aspect-ratio:253/330;background-size:1100% 100%;background-repeat:no-repeat;background-position:0 0}
+.niko{position:absolute;left:50%;width:clamp(74px,22%,120px);transform:translateX(-50%);transform-origin:50% 90%;transition:top 1.1s cubic-bezier(.3,.8,.2,1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,210,120,.35));animation:nbob 2.4s ease-in-out infinite}
 @keyframes nbob{50%{transform:translateX(-50%) translateY(-4px)}}
 .niko.swing{animation:nswing .28s ease-in-out 4}
 @keyframes nswing{0%,100%{transform:translateX(-50%) rotate(0)}40%{transform:translateX(-50%) rotate(-14deg)}70%{transform:translateX(-50%) rotate(9deg)}}
@@ -551,8 +557,8 @@ body.mgame .chips span{background:rgba(255,255,255,.12);border:1px solid rgba(25
 body.mgame .stage{border-radius:24px!important;box-shadow:none!important}
 .mstage{background:rgba(14,9,6,.78)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);place-items:center!important;padding:0!important}
 .mst{position:relative;width:100%;text-align:center}
-.mst img.sw{width:min(42%,170px);display:block;margin:0 auto;transform-origin:55% 92%;animation:mswing .3s ease-in-out 4;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
-.mstage.rock .mst img.sw{animation:nbonk2 .45s 2}
+.mst .sw{width:min(50%,200px);display:block;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.mstage.rock .mst .sw.bk{animation:nbonk2 .45s 2}
 @keyframes mswing{0%,100%{transform:rotate(0)}40%{transform:rotate(-16deg)}70%{transform:rotate(10deg)}}
 @keyframes nbonk2{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .mst .ground{height:16px;width:60%;margin:-6px auto 0;border-radius:50%;background:radial-gradient(ellipse,#8a5a33 0,#5a3a20 60%,transparent 70%)}
@@ -683,20 +689,20 @@ const TIER_EN = ["No valid answer","Common","Uncommon","Rare","Very rare","Hidde
 const tierName = t => isEN() ? TIER_EN[t] : TIER[t];
 const TESOROS_EN = ["Olive leaf","Bethel ladder","Coat of many colours","Ark of bulrushes","Pot of manna","Tables of stone","Breastplate of twelve stones","Golden candlestick","Aaron's rod","Brasen serpent","Scarlet cord","Trumpet of Jericho","David's sling","David's harp","Solomon's temple","Elijah's mantle"];
 const tesoro = w => isEN() ? TESOROS_EN[w % TESOROS_EN.length] : TESOROS[w % TESOROS.length];
-const HOW = { es: [
-  ["⛏", "Una excavación al día", "Presiona «Empieza A Excavar» y contesta 7 preguntas sobre la Biblia. Tienes 25 segundos para cada una. Cada respuesta correcta hace que Niko cave más profundo."],
-  ["📖", "Preguntas de opción múltiple", "Son sobre la lectura de la semana. Escoge la respuesta correcta. Mientras más rápido contestes, más metros cavas."],
-  ["💎", "Preguntas de joyas", "Tienen muchas respuestas correctas, por ejemplo «Nombra un hijo de Jacob». Escribe una. Las que casi nadie recuerda valen más. Si lo que escribiste no vale, intenta otra mientras corre el tiempo."],
-  ["🏆", "Lo que ganas", "Te llevas la piedra de la capa más profunda que alcanzaste, del jaspe al diamante. Y si aciertas 5 o más, destapas un pedazo del versículo escondido de la semana."],
-  ["➕", "Además", "Comparte tu resultado por WhatsApp. En «Más Modos» puedes practicar por libro o por semana. Puedes responder en español o en inglés."]
-], en: [
-  ["⛏", "One dig a day", "Press “Start Digging” and answer 7 Bible questions. You have 25 seconds for each. Every right answer makes Niko dig deeper."],
-  ["📖", "Multiple-choice questions", "They're about this week's reading. Pick the right answer. The faster you answer, the deeper you dig."],
-  ["💎", "Gem questions", "They have many correct answers, like “Name a son of Jacob.” Type one. Answers few people remember are worth more. If yours isn't valid, try another while time runs."],
-  ["🏆", "What you win", "You keep the stone from the deepest layer you reach, from jasper to diamond. And if you get 5 or more right, you uncover a piece of this week's hidden verse."],
-  ["➕", "Also", "Share your result on WhatsApp. In “More Modes” you can practice by book or by week. You can answer in English or Spanish."]
-] };
-function renderHow() { $("howList").innerHTML = HOW[isEN() ? "en" : "es"].map(h => "<li><i>" + h[0] + "</i><div><b>" + esc(h[1]) + "</b>" + esc(h[2]) + "</div></li>").join(""); }
+const HOW = {
+  es: { t: "Un solo juego: la excavación del día", p: "Cada día presionas «Empieza A Excavar» y contestas 7 preguntas sobre la Biblia, una por una, con 25 segundos para cada una. Cada respuesta correcta hace que Niko cave más profundo.",
+    k: "Dentro de esas 7 preguntas vienen dos tipos:", q: [["📖", "Escoge la respuesta", "Cuatro opciones sobre la lectura de la semana. Mientras más rápido contestes, más metros cavas."], ["💎", "Escribe una respuesta", "Preguntas con muchas respuestas correctas, como «Nombra un hijo de Jacob». Escribe una. Las que casi nadie recuerda valen más."]],
+    w: [["🏆", "Al terminar", "Te llevas la piedra de la capa más profunda que alcanzaste, del jaspe al diamante. Si aciertas 5 o más, destapas un pedazo del versículo de la semana."], ["➕", "Opcional", "«Más Modos» es solo para practicar por libro o por semana. Puedes responder en español o en inglés."]] },
+  en: { t: "One game: the daily dig", p: "Each day you press “Start Digging” and answer 7 Bible questions, one at a time, with 25 seconds for each. Every right answer makes Niko dig deeper.",
+    k: "Those 7 questions come in two kinds:", q: [["📖", "Pick the answer", "Four options about this week's reading. The faster you answer, the deeper you dig."], ["💎", "Type an answer", "Questions with many correct answers, like “Name a son of Jacob.” Type one. Answers few people remember are worth more."]],
+    w: [["🏆", "When you finish", "You keep the stone from the deepest layer you reached, from jasper to diamond. If you get 5 or more right, you uncover a piece of this week's verse."], ["➕", "Optional", "“More Modes” is only for practicing by book or by week. You can answer in English or Spanish."]] }
+};
+function renderHow() {
+  const h = HOW[isEN() ? "en" : "es"];
+  $("howList").innerHTML = '<li class="howMain"><i>⛏</i><div><b>' + esc(h.t) + "</b>" + esc(h.p) + '<p class="howK">' + esc(h.k) + "</p>" +
+    h.q.map(x => '<div class="howQ"><span>' + x[0] + "</span><div><em>" + esc(x[1]) + "</em>" + esc(x[2]) + "</div></div>").join("") + "</div></li>" +
+    h.w.map(x => "<li><i>" + x[0] + "</i><div><b>" + esc(x[1]) + "</b>" + esc(x[2]) + "</div></li>").join("");
+}
 /* ---------- Pergamino de la semana ---------- */
 const PG = window.PERGAMINOS || [];
 const scrollOf = w => PG[Math.min(w, PG.length - 1)];
@@ -808,7 +814,7 @@ function renderHome() {
   const best = Math.max(S.best || 0, ...allRecs().map(x => x.m), 0), br = rankIdx(best);
   $("rkIcon").innerHTML = '<image href="img/nikopx_' + br + '.png" x="1" y="0" width="22" height="24" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/>'; $("rkName").textContent = rankName(br);
   $("rkNext").textContent = (best ? T("Mejor excavación: ", "Best dig: ") + fmt(best) + " m · " : "") + nextRankText(best);
-  const hm = document.getElementById("heroMiner"); if (hm) hm.innerHTML = '<image class="pxNiko" href="img/nikopx_' + br + '.png" x="0" y="2" width="18" height="21" preserveAspectRatio="xMidYMax meet"/>';
+  const hm = document.getElementById("heroMiner"); if (hm) hm.innerHTML = '<image class="pxNiko" href="img/nikopx_' + br + '.png" x="-1" y="0" width="20" height="23" preserveAspectRatio="xMidYMax meet"/>';
   const all = allRecs();
   $("stMeters").textContent = fmt(all.reduce((s, x) => s + x.m, 0));
   $("stStreak").textContent = streak();
@@ -855,25 +861,35 @@ function drawShaft() {
 function depthPct(m) { return Math.min(m / MAXD, .86) * 100; }
 function moveMarker(m) { moveScene(m); const mk = $("mk"), dug = $("dug"); if (mk) { mk.style.top = "calc(" + depthPct(m) + "% + 2px)"; const r = rankIdx(m); if (mk.dataset.r !== String(r)) { mk.dataset.r = r; mk.querySelector("svg").innerHTML = minerInner(r); } } if (dug) dug.style.height = m > 0 ? "calc(" + depthPct(m) + "% + 22px)" : "0"; }
 /* ---------- Escena moderna: la cámara sigue a Niko por el pozo ---------- */
-const DSTOPS = [[0, .085], [350, .15], [800, .235], [1300, .36], [1800, .5], [2300, .615], [2800, .78], [3200, .9]];
-const SKY = 380 / 2292, BODY = 1912 / 2292;
+const DSTOPS = [[0, .17], [350, .255], [800, .31], [1300, .365], [1800, .47], [2300, .625], [2800, .755], [3000, .87], [3200, .985]];
+const SKY = 0, BODY = 1;
 function depthFrac(m) { return SKY + BODY * depthFrac0(m); }
-function depthFrac0(m) { for (let i = 1; i < DSTOPS.length; i++) { const [m1, f1] = DSTOPS[i - 1], [m2, f2] = DSTOPS[i]; if (m <= m2) return f1 + (f2 - f1) * (m - m1) / (m2 - m1); } return .9; }
+function depthFrac0(m) { for (let i = 1; i < DSTOPS.length; i++) { const [m1, f1] = DSTOPS[i - 1], [m2, f2] = DSTOPS[i]; if (m <= m2) return f1 + (f2 - f1) * (m - m1) / (m2 - m1); } return .985; }
 function moveScene(m, instant) {
   const img = $("scImg"), wrap = $("scWrap"), nk = $("niko"); if (!img || !img.clientHeight) { if (img) img.onload = () => moveScene(m, true); return; }
   const H = img.clientHeight, f = depthFrac(m), y = f * H, vh = window.innerHeight;
-  nk.style.top = (y - nk.clientHeight * .92) + "px"; $("trail").style.top = (H * (SKY + BODY * .06)) + "px"; $("trail").style.height = Math.max(0, y - H * (SKY + BODY * .06)) + "px";
-  const off = Math.max(Math.min(vh * .32 - y, 0), Math.min(vh - H, 0));
+  nk.style.top = (y - nk.clientHeight * .99) + "px"; $("trail").style.top = (H * .17) + "px"; $("trail").style.height = Math.max(0, y - H * .17) + "px";
+  const off = Math.max(Math.min(vh * .36 - y, vh * .3), Math.min(vh - H, 0));
   wrap.style.transition = instant ? "none" : ""; wrap.style.transform = "translateY(" + off + "px)";
-  const src = "img/niko_" + rankIdx(m) + ".webp"; if (!nk.src.endsWith(src)) nk.src = src;
+  const bg = nikoSheet(rankIdx(m)); if (nk.dataset.bg !== bg) { nk.dataset.bg = bg; nk.style.backgroundImage = bg; }
 }
 function fitBg() { const sv = $("bgScene"); if (sv) sv.setAttribute("preserveAspectRatio", innerWidth / innerHeight < .62 ? "xMidYMax slice" : "xMidYMax meet"); }
 fitBg(); window.addEventListener("resize", fitBg);
 window.addEventListener("resize", () => { if (document.body.classList.contains("mgame") && G) moveScene(G.m, true); });
+/* Niko: cuadro 0 = parado, 1–10 = golpe con el pico */
+const nikoSheet = r => "url(img/nikodig_" + r + ".webp)";
+function setFrame(el, f) { el.style.backgroundPosition = (f * 10) + "% 0"; }
+function digAnim(el, cycles, onHit, done) {
+  if (!el) return; clearInterval(el._dig); let f = 1, c = 0;
+  if (REDUCE) { setFrame(el, 0); if (onHit) onHit(); if (done) done(); return; }
+  setFrame(el, 1);
+  el._dig = setInterval(() => { f++; if (f === 4 && onHit) onHit(c); if (f > 10) { c++; if (c >= cycles) { clearInterval(el._dig); setFrame(el, 0); if (done) done(); return; } f = 1; } setFrame(el, f); }, 80);
+}
 function sceneFx(gain) {
   const nk = $("niko"), sc = $("scWrap"); if (!nk) return;
-  nk.classList.remove("swing", "bonk"); void nk.offsetWidth; nk.classList.add(gain ? "swing" : "bonk");
-  const x = nk.offsetLeft + nk.clientWidth * .5, y = nk.offsetTop + nk.clientHeight * .95;
+  nk.classList.remove("swing", "bonk");
+  digAnim(nk, 1, null, gain ? null : () => { void nk.offsetWidth; nk.classList.add("bonk"); });
+  const x = nk.offsetLeft + nk.clientWidth * .5, y = nk.offsetTop + nk.clientHeight * .97;
   const tag = document.createElement("div"); tag.className = "mgain" + (gain ? "" : " no"); tag.textContent = gain ? "+" + gain + " m" : T("¡Roca!", "Rock!");
   tag.style.left = x + "px"; tag.style.top = (nk.offsetTop - 10) + "px"; sc.appendChild(tag); setTimeout(() => tag.remove(), 1800);
   for (let k = 0; k < (gain ? 14 : 8); k++) {
@@ -1096,13 +1112,13 @@ function stage(ok) {
   if (REDUCE) return;
   const card = document.querySelector(".qcard"), old = card.querySelector(".stage"); if (old) old.remove();
   const st = document.createElement("div"); st.className = "stage mstage" + (ok ? "" : " rock"); st.setAttribute("aria-hidden", "true");
-  st.innerHTML = '<div class="mst"><img class="sw" src="img/niko_' + rankIdx(G.m) + '.webp" alt=""><div class="ground"></div><p>' + (ok ? T("Excavando…", "Digging…") : T("¡Roca dura!", "Hard rock!")) + "</p></div>";
+  st.innerHTML = '<div class="mst"><div class="sw spr" style="background-image:' + nikoSheet(rankIdx(G.m)) + '"></div><div class="ground"></div><p>' + (ok ? T("Excavando…", "Digging…") : T("¡Roca dura!", "Hard rock!")) + "</p></div>";
   for (let k = 0; k < 12; k++) { const d = document.createElement("i"); d.className = ok ? "mdust" : "mspark"; d.style.left = "58%"; d.style.top = "74%"; d.style.setProperty("--dx", (Math.random() * 160 - 60) + "px"); d.style.setProperty("--dy", (-Math.random() * 90 - 20) + "px"); d.style.animationDelay = (.25 + Math.floor(k / 4) * .3) + "s"; st.appendChild(d); }
-  card.appendChild(st); setTimeout(() => st.remove(), 1500);
+  card.appendChild(st); const sw = st.querySelector(".sw"); digAnim(sw, ok ? 2 : 1, null, ok ? null : () => sw.classList.add("bk")); setTimeout(() => st.remove(), 1700);
 }
 /* Aviso de subida de rango */
 function levelUp(r) {
-  const el = $("lvl"); el.innerHTML = '<img src="img/niko_' + r + '.webp" alt="">' + T("¡Nuevo rango!", "New rank!") + "<br>" + esc(rankName(r)) + "<small>" + T("Capa ", "Layer: ") + esc(layerName(r)) + " · " + esc(gemName(r)) + "</small>";
+  const el = $("lvl"); el.innerHTML = '<img src="img/nikohold_' + r + '.webp" alt="">' + T("¡Nuevo rango!", "New rank!") + "<br>" + esc(rankName(r)) + "<small>" + T("Capa ", "Layer: ") + esc(layerName(r)) + " · " + esc(gemName(r)) + "</small>";
   el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
   clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 2300);
   const c = ac(); if (c) { const t = c.currentTime + .05; [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => { const o = c.createOscillator(); o.type = "square"; o.frequency.value = f; const g = c.createGain(); g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.12, t + i * .08 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + .18); o.connect(g); g.connect(c.destination); o.start(t + i * .08); o.stop(t + i * .08 + .2); }); }
@@ -1232,7 +1248,7 @@ function showResult(R) {
   $("rMeters").textContent = fmt(R.m) + " m";
   const L = layerAt(R.m), li = LAYERS.indexOf(L), any = R.m > 0;
   $("rCapa").textContent = T("Capa: ", "Layer: ") + layerName(li);
-  const bm = $("rMiner"); bm.src = "img/niko_" + rankIdx(R.m) + ".webp"; bm.classList.remove("dig"); void bm.getBoundingClientRect(); bm.classList.add("dig"); $("rRank").textContent = T("Rango: ", "Rank: ") + rankName(rankIdx(R.m));
+  const bm = $("rMiner"); bm.src = "img/nikohold_" + rankIdx(R.m) + ".webp"; bm.classList.remove("dig"); void bm.getBoundingClientRect(); bm.classList.add("dig"); $("rRank").textContent = T("Rango: ", "Rank: ") + rankName(rankIdx(R.m));
   $("rGem").style.display = any ? "block" : "none";
   const gw = $("rGemWrap"); gw.style.display = any ? "block" : "none"; gw.classList.remove("anim"); void gw.offsetWidth; gw.classList.add("anim"); gw.style.setProperty("--gc", L[4]);
   const hd = $("rHead"); hd.classList.remove("reveal"); void hd.offsetWidth; hd.classList.add("reveal");
