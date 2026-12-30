@@ -41,19 +41,20 @@ select{width:100%;background:rgba(255,255,255,.92);color:#2a1a10;border:0;border
 #setup .go{display:flex;justify-content:center;margin-top:.8em}
 .note{font-size:.85em;opacity:.75;text-align:center;margin-top:.8em}
 /* Sala */
-#lobby .mid{flex:1;display:grid;grid-template-columns:1fr 1.15fr;gap:2em;align-items:center;margin-top:1em}
-.joinbox{padding:1.6em;text-align:center}
-.joinbox .qr{background:#fff;border-radius:1em;padding:.6em;width:15em;height:15em;margin:0 auto}
+#lobby .mid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:2em;align-items:stretch;margin-top:.8em}
+#lobby .mid>*{min-height:0;overflow:hidden}
+.joinbox{padding:1em 1.4em;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.joinbox .qr{background:#fff;border-radius:1em;padding:.5em;width:12em;height:12em;margin:.4em auto 0;flex:none}
 .joinbox .qr svg{width:100%;height:100%;display:block}
-.joinbox .url{font-size:1.35em;font-weight:800;margin:.7em 0 .2em}
-.joinbox .code{font-family:"Baloo 2";font-weight:800;font-size:4.4em;letter-spacing:.08em;color:#ffe08a;line-height:1}
+.joinbox .url{font-size:1.3em;font-weight:800;margin:.5em 0 0}
+.joinbox .code{font-family:"Baloo 2";font-weight:800;font-size:3.8em;letter-spacing:.08em;color:#ffe08a;line-height:1;margin-top:.1em}
 .players{padding:1.4em;height:100%;display:flex;flex-direction:column;min-height:0}
 .players h2{font-size:1.8em;margin-bottom:.5em}
 .chips{display:flex;flex-wrap:wrap;gap:.5em;align-content:flex-start;overflow:hidden;flex:1}
 .chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35em .9em;font-weight:800;font-size:1.05em;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 .wait{opacity:.7;font-size:1.2em}
-#lobby .foot{display:flex;justify-content:space-between;align-items:center;margin-top:1em;padding-bottom:.6em}
+#lobby .foot{flex:none;display:flex;justify-content:space-between;align-items:center;margin-top:.8em;padding-bottom:.8em}
 /* Pregunta */
 #qscr .qhead{display:flex;justify-content:space-between;align-items:center}
 .qtext{margin:.9em auto 0;width:100%;padding:.7em 1.2em;text-align:center;font-family:"Baloo 2";font-weight:800;font-size:2.4em;line-height:1.15;min-height:2.9em;display:flex;align-items:center;justify-content:center}
@@ -76,36 +77,36 @@ select{width:100%;background:rgba(255,255,255,.92);color:#2a1a10;border:0;border
 .chk{display:none;margin-left:.3em}
 .answered .btn{display:block;margin-top:.8em;font-size:1em;padding:.6em 1.2em}
 /* Tabla */
-#board h2{font-size:2.6em;text-align:center;margin:.2em 0 .6em}
-.rows{display:flex;flex-direction:column;gap:.7em;width:78%;margin:0 auto}
-.rw{display:grid;grid-template-columns:2.4em 3em minmax(0,1fr) 7em;align-items:center;gap:.8em;padding:.55em 1em;font-weight:800;font-size:1.45em;animation:slide .5s both}
+#board h2{font-size:2.4em;text-align:center;margin:.1em 0 .5em}
+.rows{display:flex;flex-direction:column;gap:.45em;width:74%;margin:0 auto;flex:1;min-height:0}
+.rw{display:grid;grid-template-columns:2em 2.2em minmax(0,1fr) 6em;align-items:center;gap:.7em;padding:.3em 1em;font-weight:800;font-size:1.3em;border-radius:1em!important;animation:slide .5s both}
 .rw:nth-child(2){animation-delay:.08s}.rw:nth-child(3){animation-delay:.16s}.rw:nth-child(4){animation-delay:.24s}.rw:nth-child(5){animation-delay:.32s}
 @keyframes slide{from{transform:translateX(-2em);opacity:0}}
 .rw .pos{font-family:"Baloo 2";font-size:1.4em;color:#ffe08a;text-align:center}
-.rw img{width:2.4em;image-rendering:pixelated}
+.rw img{height:2.2em;width:auto;image-rendering:pixelated;justify-self:center}
 .rw .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rw .bar{grid-column:3;height:.45em;border-radius:1em;background:rgba(255,255,255,.15);overflow:hidden;margin-top:.25em}
 .rw .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd76a,#e09a12);border-radius:1em}
 .rw .pts{text-align:right;font-family:"Baloo 2";color:#ffe08a}
-#board .bottom{display:flex;justify-content:center;margin-top:auto}
+#board .bottom{display:flex;justify-content:center;margin-top:.6em;padding-bottom:.4em}
 /* Final */
-#end h2{font-size:3em;text-align:center}
-.podium{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:2.5em;margin-top:1em}
-.pod{display:flex;flex-direction:column;align-items:center;width:15em}
-.pod .hold{position:relative;width:11em;animation:rise 1s both}
-.pod.p1 .hold{width:13em}
+#end h2{font-size:2.6em;text-align:center}
+.podium{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;gap:2.5em;margin-top:.4em}
+.pod{display:flex;flex-direction:column;align-items:center;width:13em}
+.pod .hold{position:relative;width:8.5em;animation:rise 1s both}
+.pod.p1 .hold{width:10.5em}
 .pod .hold img.n{width:100%;display:block}
 .pod .hold img.g{position:absolute;left:75.5%;top:19%;width:19%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 .6em #fff)}
 .pod .name{font-weight:800;font-size:1.5em;margin-top:.3em;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pod .pts{color:#ffe08a;font-family:"Baloo 2";font-weight:800;font-size:1.4em}
-.pod .base{width:100%;border-radius:.8em .8em 0 0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:2.4em;color:#ffe08a;margin-top:.3em}
-.pod.p1 .base{height:3.4em}.pod.p2 .base{height:2.4em}.pod.p3 .base{height:1.7em}
+.pod .base{width:100%;border-radius:.8em .8em 0 0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.8em;color:#ffe08a;margin-top:.2em}
+.pod.p1 .base{height:2.3em}.pod.p2 .base{height:1.7em}.pod.p3 .base{height:1.2em}
 .pod.p2 .hold{animation-delay:.6s}.pod.p1 .hold{animation-delay:1.2s}
 @keyframes rise{from{opacity:0;transform:translateY(3em)}}
-#end .bottom{display:flex;justify-content:center;gap:.8em;margin-top:.8em}
+#end .bottom{display:flex;justify-content:center;gap:.8em;margin-top:.8em;padding-bottom:.4em}
 .conf{position:absolute;top:-1em;width:.7em;height:1.1em;animation:fall linear forwards;z-index:5}
 @keyframes fall{to{transform:translateY(60em) rotate(720deg)}}
-.status{position:absolute;left:1em;bottom:.5em;font-size:.75em;opacity:.7}
+.status{position:absolute;left:50%;transform:translateX(-50%);bottom:.4em;font-size:.75em;opacity:.7}
 .status.bad{color:#ffb3a3;opacity:1}
 .big{font-size:1.2em}
 </style>
