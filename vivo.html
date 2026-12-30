@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tesoro Escondido · En vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;background:#0b0705;color:#fff;font-family:"Nunito
 button,select{font:inherit}
 /* Escenario 16:9; todas las medidas en em, el tamaño de letra se ajusta a la pantalla */
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:16/9;overflow:hidden;
-  background:linear-gradient(rgba(8,10,24,.35),rgba(8,6,4,.78)),url(img/amanecer.webp) center/cover no-repeat}
+  background:linear-gradient(rgba(8,10,24,.35),rgba(8,6,4,.78)),url(img/amanecer_px.png) center/cover no-repeat}
 .scr{position:absolute;inset:0;display:none;padding:1.6em 3em}
 .scr.on{display:flex;flex-direction:column}
 h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;margin:0;line-height:1.1}
@@ -110,6 +110,66 @@ select{width:100%;background:rgba(255,255,255,.92);color:#2a1a10;border:0;border
 .status.bad{color:#ffb3a3;opacity:1}
 .big{font-size:1.2em}
 </style>
+<style>
+/* ===== Estilo arcade de 32 bits ===== */
+html,body{font-family:"VT323",monospace}
+#stage{image-rendering:pixelated}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 2px,transparent 2px,transparent 5px)}
+#stage *{border-radius:0!important}
+h1,h2,h3,.brand,.btn,.pill,.tools button,.seg button,.row label,.joinbox .code,.timer b,.answered b,.rw .pos,.rw .pts,.pod .pts,.pod .base,.opt .cnt{font-family:"Press Start 2P",monospace!important;font-weight:400!important}
+.glass{background:rgba(11,11,30,.93)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:.2em solid #ffd76a!important;box-shadow:.3em .3em 0 #000}
+.gold{color:#ffd76a}
+#setup h1{font-size:1.7em;line-height:1.4;text-shadow:.12em .12em 0 #b4561b}
+#setup .sub{font-size:1.5em}
+.row label{font-size:.75em;line-height:1.5}
+.seg button{font-size:.7em;padding:.8em 1em;border:.15em solid #fff!important;background:#0b0b1e}
+.seg button.sel{background:#ffd76a;color:#120a05;border-color:#120a05!important}
+select{font:1.4em "VT323",monospace;border:.15em solid #000}
+.note{font-size:1.2em}
+.btn{font-size:.9em;padding:1em 1.5em;background:#ffd76a;color:#120a05;border:.2em solid #120a05;box-shadow:.3em .3em 0 #b4561b}
+.btn.ghost{background:#0b0b1e;color:#fff;border:.2em solid #fff;box-shadow:.3em .3em 0 #000}
+.pill{font-size:.65em;line-height:1.6;background:#0b0b1e;border:.2em solid #fff}
+.brand{font-size:.85em;line-height:1.5}
+.brand img{height:2.6em;image-rendering:pixelated}
+.tools button{font-size:.8em;background:#0b0b1e;border:.15em solid #fff}
+.joinbox div[data-t]{font-size:1.4em}
+.joinbox .url{font-size:1.6em}
+.joinbox .code{font-size:3em;text-shadow:.1em .1em 0 #b4561b}
+.players h2{font-size:1.1em;line-height:1.5}
+.chips span{font-size:1.4em;background:#1c1530!important;border:.12em solid #5ce1ff!important}
+.wait{font-size:1.5em}
+.qtext{font:400 3em/1.05 "VT323",monospace!important}
+.timer{background:conic-gradient(#ffd76a var(--p,100%),#2a2a3a 0)!important;border:.2em solid #fff}
+.timer::before{background:#0b0b1e!important}
+.timer b{font-size:1.4em}
+.answered span{font-size:1.5em}
+.answered b{font-size:2.2em;margin-bottom:.3em}
+.dig{aspect-ratio:1/1!important;width:7.2em!important;image-rendering:pixelated;filter:drop-shadow(.25em .25em 0 rgba(0,0,0,.6))!important}
+.opt{font:400 1.95em/1 "VT323",monospace!important;border:.08em solid #fff;box-shadow:.12em .12em 0 #000!important}
+.opt .cnt{font-size:.6em}
+#board h2,#end h2{font-size:1.6em;line-height:1.4;text-shadow:.12em .12em 0 #b4561b}
+.rw{font:400 1.7em "VT323",monospace!important;background:rgba(11,11,30,.93)!important}
+.rw .pos,.rw .pts{font-size:.55em!important}
+.rw .bar{border-radius:0}
+.rw .bar i{background:#ffd76a!important}
+.rw img{image-rendering:pixelated}
+.pod .hold img.n{image-rendering:pixelated}
+.pod .hold{margin-top:3em}
+.pod .hold img.g{left:50%!important;top:-24%!important;width:30%!important;transform:translate(-50%,0)!important;image-rendering:pixelated}
+.pod .name{font:400 1.9em "VT323",monospace!important}
+.pod .pts{font-size:.8em}
+.pod .base{background:#0b0b1e!important;border:.15em solid #ffd76a!important;font-size:1.4em}
+.status{font-size:1em}
+#setup .wrapS{width:78%}
+#setup h1{font-size:1.4em!important}
+.row{margin:.4em 0}
+.row label{font-size:.62em}
+#board h2,#end h2{font-size:1.35em!important}
+.rows{gap:.35em!important}
+.rw{font-size:1.35em!important;padding:.12em .9em!important;border-width:.12em!important}
+.rw img{height:1.7em!important}
+.timer::before{border-radius:0!important}
+</style>
 </head>
 <body>
 <div id="stage">
@@ -132,7 +192,7 @@ select{width:100%;background:rgba(255,255,255,.92);color:#2a1a10;border:0;border
   </section>
   <!-- 2. Sala de espera -->
   <section class="scr" id="lobby">
-    <div class="topbar"><div class="brand"><img src="img/nikopx_6.png" alt="">Tesoro Escondido · <span data-t="live">En vivo</span></div><div class="tools"><button id="btnSnd1">🔊</button><button id="btnFull1">⛶</button></div></div>
+    <div class="topbar"><div class="brand"><img src="img/minero_st_6.png" alt="">Tesoro Escondido · <span data-t="live">En vivo</span></div><div class="tools"><button id="btnSnd1">🔊</button><button id="btnFull1">⛶</button></div></div>
     <div class="mid">
       <div class="glass joinbox">
         <div data-t="scan" style="font-weight:800;font-size:1.2em">Escanea con tu teléfono</div>
@@ -313,7 +373,7 @@ function nextQ() {
   $("qText").textContent = H.curTxt; $("ansCount").textContent = "0";
   $("opts").className = "opts"; $("opts").innerHTML = H.curOpts.map((o, k) => '<div class="opt" style="background:' + COLORS[k] + '"><i>' + SHAPES[k] + "</i><span>" + esc(o) + '</span><span class="chk">✓</span><span class="cnt" id="c' + k + '">0</span></div>').join("");
   $("btnSkip").hidden = false; $("btnNext").hidden = true;
-  const nk = $("qNiko"); nk.style.backgroundImage = "url(img/nikodig_" + Math.min(6, Math.floor(H.i / Math.max(1, H.qs.length) * 7)) + ".webp)"; digLoop(true);
+  const nk = $("qNiko"); nk.style.backgroundImage = "url(img/minero_" + Math.min(6, Math.floor(H.i / Math.max(1, H.qs.length) * 7)) + ".png)"; digLoop(true);
   H.qStart = Date.now(); state();
   clearInterval(H.timer); let lastS = -1;
   H.timer = setInterval(() => {
@@ -346,7 +406,7 @@ function showBoard() {
   H.phase = "board"; show("board"); music(true);
   $("bNum").textContent = T("Después de la pregunta ", "After question ") + (H.i + 1) + " / " + H.qs.length;
   const order = ranked(), top = H.players[order[0]] ? Math.max(1, H.players[order[0]].pts) : 1;
-  $("rows").innerHTML = order.slice(0, 5).map((id, r) => { const p = H.players[id]; return '<div class="rw glass"><span class="pos">' + placeOf(id) + '</span><img src="img/nikopx_' + Math.min(6, Math.floor(p.pts / 1500)) + '.png" alt=""><div><div class="nm">' + esc(p.name) + '</div><div class="bar"><i style="width:' + (p.pts / top * 100) + '%"></i></div></div><span class="pts">' + fmt(p.pts) + " m</span></div>"; }).join("") || '<p style="text-align:center">' + T("Nadie ha jugado todavía.", "No one has played yet.") + "</p>";
+  $("rows").innerHTML = order.slice(0, 5).map((id, r) => { const p = H.players[id]; return '<div class="rw glass"><span class="pos">' + placeOf(id) + '</span><img src="img/minero_st_' + Math.min(6, Math.floor(p.pts / 1500)) + '.png" alt=""><div><div class="nm">' + esc(p.name) + '</div><div class="bar"><i style="width:' + (p.pts / top * 100) + '%"></i></div></div><span class="pts">' + fmt(p.pts) + " m</span></div>"; }).join("") || '<p style="text-align:center">' + T("Nadie ha jugado todavía.", "No one has played yet.") + "</p>";
   $("btnNextQ").textContent = H.i + 1 >= H.qs.length ? T("Ver ganadores", "See winners") : D.nextQ[lang === "en" ? 1 : 0];
 }
 function finish() {
@@ -354,7 +414,7 @@ function finish() {
   const order = ranked(), res = {}; order.forEach(id => res[id] = [H.players[id].pts, placeOf(id), H.players[id].ok]);
   H.last = { t: "end", res, np: order.length, total: H.qs.length }; state();
   const slot = [[1, "p2", 5, 5], [0, "p1", 6, 6], [2, "p3", 4, 4]];
-  $("podium").innerHTML = slot.map(([r, cls, nk, gem]) => { const id = order[r]; if (!id) return '<div class="pod ' + cls + '"></div>'; const p = H.players[id]; return '<div class="pod ' + cls + '"><div class="hold"><img class="n" src="img/nikohold_' + nk + '.webp" alt=""><img class="g" src="img/gem_' + gem + '.webp" alt=""></div><div class="name">' + esc(p.name) + '</div><div class="pts">' + fmt(p.pts) + ' m</div><div class="base">' + (r + 1) + "</div></div>"; }).join("");
+  $("podium").innerHTML = slot.map(([r, cls, nk, gem]) => { const id = order[r]; if (!id) return '<div class="pod ' + cls + '"></div>'; const p = H.players[id]; return '<div class="pod ' + cls + '"><div class="hold"><img class="n" src="img/minero_st_' + nk + '.png" alt=""><img class="g" src="img/gem32_' + gem + '.png" alt=""></div><div class="name">' + esc(p.name) + '</div><div class="pts">' + fmt(p.pts) + ' m</div><div class="base">' + (r + 1) + "</div></div>"; }).join("");
   confetti();
 }
 function confetti() { const st = $("stage"); for (let k = 0; k < 90; k++) { const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "%"; c.style.background = ["#ffd76a", "#e21b3c", "#1368ce", "#26890c", "#fff"][k % 5]; c.style.animationDuration = (3 + Math.random() * 3) + "s"; c.style.animationDelay = (1.4 + Math.random() * 2) + "s"; st.appendChild(c); setTimeout(() => c.remove(), 9000); } }
@@ -363,7 +423,7 @@ $("btnStart").onclick = startGame;
 $("btnSkip").onclick = reveal;
 $("btnNext").onclick = showBoard;
 $("btnNextQ").onclick = nextQ;
-$("btnFullBoard").onclick = () => { showBoard(); $("rows").innerHTML = ranked().slice(0, 12).map((id, r) => { const p = H.players[id]; return '<div class="rw glass" style="padding:.3em 1em;font-size:1.1em"><span class="pos">' + (r + 1) + '</span><img src="img/nikopx_' + Math.min(6, Math.floor(p.pts / 1500)) + '.png" alt=""><div class="nm">' + esc(p.name) + '</div><span class="pts">' + fmt(p.pts) + " m</span></div>"; }).join(""); $("btnNextQ").textContent = T("Volver", "Back"); $("btnNextQ").onclick = () => { $("btnNextQ").onclick = nextQ; finish(); }; };
+$("btnFullBoard").onclick = () => { showBoard(); $("rows").innerHTML = ranked().slice(0, 12).map((id, r) => { const p = H.players[id]; return '<div class="rw glass" style="padding:.3em 1em;font-size:1.1em"><span class="pos">' + (r + 1) + '</span><img src="img/minero_st_' + Math.min(6, Math.floor(p.pts / 1500)) + '.png" alt=""><div class="nm">' + esc(p.name) + '</div><span class="pts">' + fmt(p.pts) + " m</span></div>"; }).join(""); $("btnNextQ").textContent = T("Volver", "Back"); $("btnNextQ").onclick = () => { $("btnNextQ").onclick = nextQ; finish(); }; };
 $("btnAgain").onclick = () => { if (H.cli) { pub({ t: "bye" }, true); } H.phase = "setup"; show("setup"); };
 addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { const b = { lobby: "btnStart", q: "btnSkip", reveal: "btnNext", board: "btnNextQ" }[H.phase]; if (b && !$(b).disabled && !$(b).hidden && document.activeElement.tagName !== "SELECT") { e.preventDefault(); $(b).click(); } } });
 </script>

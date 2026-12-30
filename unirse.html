@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#140d08">
 <title>Tesoro Escondido · En vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:"Nunito",system-ui,sans-serif;color:#fff;background:#140d08}
-body{background:linear-gradient(rgba(8,10,24,.25),rgba(8,6,4,.85)),url(img/amanecer.webp) center/cover fixed no-repeat;min-height:100svh}
+body{background:linear-gradient(rgba(8,10,24,.25),rgba(8,6,4,.85)),url(img/amanecer_px.png) center/cover fixed no-repeat;min-height:100svh}
 h1,h2{font-family:"Baloo 2","Nunito",sans-serif;margin:0;line-height:1.1}
 .scr{display:none;min-height:100svh;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));flex-direction:column}
 .scr.on{display:flex}
@@ -51,11 +51,39 @@ input#code{letter-spacing:.2em;text-align:center;font-size:28px}
 .net{position:fixed;left:0;right:0;bottom:0;background:#8a2a1a;color:#fff;text-align:center;font-weight:800;padding:6px;font-size:14px;display:none}
 .net.on{display:block}
 </style>
+<style>
+/* ===== Estilo arcade de 32 bits ===== */
+html,body{font-family:"VT323",monospace;font-size:20px}
+body{image-rendering:pixelated}
+*{border-radius:0!important}
+h1,h2,.brand,.btn,.pill,label,.big,.res .gain,.eco b{font-family:"Press Start 2P",monospace!important;font-weight:400!important}
+.glass{background:rgba(11,11,30,.94)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:4px solid #ffd76a!important;box-shadow:5px 5px 0 #000}
+.brand{font-size:12px;line-height:1.6}
+.brand img,.bob{image-rendering:pixelated}
+label{font-size:10px;line-height:1.6}
+input{font:28px "VT323",monospace!important;border:3px solid #000!important;background:#f3e6c8!important}
+.btn{font-size:13px!important;background:#ffd76a!important;color:#120a05;border:3px solid #120a05!important;box-shadow:4px 4px 0 #b4561b}
+.err{font-size:20px}
+.big{font-size:18px!important;line-height:1.5}
+.muted{font-size:22px}
+.pill{font-size:10px;background:#0b0b1e;border:3px solid #fff}
+.qtxt{font:28px/1.05 "VT323",monospace!important}
+.bar{border:2px solid #fff;background:#0b0b1e}
+.bar i{background:#ffd76a!important}
+.grid button{font:26px/1 "VT323",monospace!important;border:3px solid #fff!important;box-shadow:4px 4px 0 #000!important}
+.sent{border:4px solid #fff;box-shadow:5px 5px 0 #000!important}
+.res .gain{font-size:24px!important;margin-top:8px}
+.res .tot,.tot{font:24px "VT323",monospace!important}
+.endgem{width:96px;image-rendering:pixelated}
+.eco b{font-size:12px!important;line-height:1.6}
+.eco small{font-size:20px!important}
+.net{font:12px "Press Start 2P",monospace}
+</style>
 </head>
 <body>
 <section class="scr on" id="join">
   <div class="center">
-    <div class="brand"><img src="img/nikopx_2.png" alt="">Tesoro Escondido · En vivo</div>
+    <div class="brand"><img src="img/minero_st_2.png" alt="">Tesoro Escondido · En vivo</div>
     <form class="glass" id="fJoin" autocomplete="off">
       <label for="code">Código de la sala · Room code</label>
       <input id="code" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="12345">
@@ -68,7 +96,7 @@ input#code{letter-spacing:.2em;text-align:center;font-size:28px}
 </section>
 <section class="scr" id="wait">
   <div class="center glass">
-    <img class="bob" id="waitNiko" src="img/nikopx_2.png" alt="">
+    <img class="bob" id="waitNiko" src="img/minero_st_2.png" alt="">
     <h2 class="big gold" id="waitT">¡Ya estás dentro!</h2>
     <p class="muted" id="waitP">Mira la pantalla. El juego empieza pronto.</p>
   </div>
@@ -87,7 +115,7 @@ input#code{letter-spacing:.2em;text-align:center;font-size:28px}
 </section>
 <section class="scr" id="end">
   <div class="center glass">
-    <img class="endgem" id="endGem" src="img/gem_6.webp" alt="">
+    <img class="endgem" id="endGem" src="img/gem32_6.png" alt="">
     <h2 class="big gold" id="endT"></h2>
     <div class="tot" id="endP" style="font-weight:800;font-size:18px;margin-top:6px"></div>
     <a class="eco glass" href="https://planeco.online" target="_blank" rel="noopener"><b id="ecoT">📖 Sigue el Plan ECO</b><small id="ecoP">Las preguntas salen de la lectura diaria de la Biblia. Lee cada día y prepárate para el próximo juego.</small></a>
@@ -172,7 +200,7 @@ function paintRes(m) {
 function paintEnd(m) {
   const r = m.res[ME.id]; if (!r) { $("endT").textContent = T("¡Gracias por jugar!", "Thanks for playing!"); $("endP").textContent = ""; return; }
   const [pts, rank, ok] = r, gem = rank === 1 ? 6 : rank === 2 ? 5 : rank === 3 ? 4 : Math.max(0, 3 - Math.floor((rank - 4) / Math.max(1, m.np / 4)));
-  $("endGem").src = "img/gem_" + gem + ".webp";
+  $("endGem").src = "img/gem32_" + gem + ".png";
   $("endT").textContent = rank <= 3 ? T("¡Lugar " + rank + "!", "Place " + rank + "!") : T("Terminaste en el lugar " + rank, "You finished in place " + rank);
   $("endP").textContent = fmt(pts) + " m · " + ok + T(" de ", " of ") + m.total + T(" correctas", " correct");
 }
