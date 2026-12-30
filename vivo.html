@@ -236,11 +236,21 @@ select{font:1.4em "VT323",monospace;border:.15em solid #000}
 <script src="plan.js"></script>
 <script src="preguntas.js"></script>
 <script src="preguntas_en.js"></script>
+<script src="preguntas_vivo.js"></script>
+<script src="preguntas_vivo_en.js"></script>
 <script src="vivo-comun.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const Q = window.PREGUNTAS, QEN = window.PREGUNTAS_EN || [], PLAN = window.PLAN;
+/* El juego en vivo usa su propio banco (preguntas_vivo.js): más difícil y distinto al juego diario.
+   Para días que aún no tienen preguntas en vivo, usa las del juego diario de dificultad 2 y 3. */
+const PLAN = window.PLAN;
+const { Q, QEN } = (() => {
+  const V = window.PREGUNTAS_VIVO || [], VE = window.PREGUNTAS_VIVO_EN || [], A = window.PREGUNTAS || [], AE = window.PREGUNTAS_EN || [];
+  const has = new Set(V.map(v => v[0])), q = V.slice(), qe = V.map((v, i) => VE[i]);
+  A.forEach((a, i) => { if (!has.has(a[0]) && a[1] >= 2) { q.push(a); qe.push(AE[i]); } });
+  return { Q: q, QEN: qe };
+})();
 let lang = "es";
 const T = (es, en) => lang === "en" ? en : es;
 const D = {
