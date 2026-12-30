@@ -31,6 +31,7 @@ header h1{font-size:clamp(34px,9vw,48px);color:var(--gold2);margin-top:4px}
 .verse{color:var(--mut);font-size:15px;margin:6px 0 0;max-width:46ch}
 </style>
 <header class="wrap">
+  <a id="volverEco" class="volverEco" href="https://planeco.online" data-t="volverEco" hidden>‹ Volver al Plan ECO</a>
   <div class="hdr"><div class="brand" data-t="brand">Plan ECO · Juego bíblico</div><span class="hdrR"><button class="langb" id="langBtn" aria-label="Idioma / Language"><b data-l="es">ES</b><i>|</i><b data-l="en">EN</b></button><button class="snd" id="snd2" aria-label="Música encendida"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden/></svg></button></span></div>
   <h1 data-t="title">Tesoro Escondido</h1>
   <p class="verse" data-t="verse">«Si como a la plata la buscares, y la escudriñares como a tesoros, entonces entenderás el temor de Jehová.» Proverbios 2:4-5</p>
@@ -358,6 +359,8 @@ h1,h2,h3,.brand,button,.stats b,.stats span,.depth,.capa,.big,.today small,.qcar
 header h1{font-size:clamp(20px,6.4vw,34px);line-height:1.35;color:var(--gold2);text-shadow:3px 3px 0 #8a4f22,6px 6px 0 #000}
 .hdr{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hdrR{display:flex;align-items:center;gap:2px}
+.volverEco{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;padding:0 14px;margin:14px 0 12px 3px;color:var(--gold2);background:#1d120b;font:10px var(--px);text-decoration:none;box-shadow:0 0 0 3px #000}
+.volverEco[hidden]{display:none}
 .langb{background:#1d120b;color:var(--mut);font:9px var(--px);min-height:40px;padding:0 10px;display:flex;align-items:center;gap:6px;box-shadow:0 0 0 3px var(--pix)}
 .langb i{font-style:normal;opacity:.5}
 .langb b{font-weight:400}
@@ -758,7 +761,7 @@ const D = {
   leader: ["Opciones para el líder", "Leader options"], unlock: ["Desbloquear todas las preguntas (para revisar el juego)", "Unlock all questions (to review the game)"],
   back: ["← Volver", "← Back"], ph: ["Escribe tu respuesta", "Type your answer"], send: ["Responder", "Answer"], pass: ["No sé", "Skip"],
   trynote: ["Si tu respuesta no vale, puedes intentar otra mientras corre el tiempo. Puedes responder en español o en inglés.", "If your answer isn't valid, you can try another while time runs. You can answer in English or Spanish."],
-  quit: ["Salir", "Quit"], start: ["▶ Empieza A Excavar", "▶ Start Digging"], myScrolls: ["Mis Pergaminos", "My Scrolls"], ecoT: ["📖 ¿Qué es el Plan ECO?", "📖 What is Plan ECO?"], ecoP: ["Es un plan para leer la Biblia un poco cada día, con una lectura para cada día del año. Las preguntas de Tesoro Escondido salen de esa lectura: mientras más lees, más hondo excavas.", "It's a plan to read the Bible a little each day, with a reading for every day of the year. Tesoro Escondido's questions come from that reading: the more you read, the deeper you dig."], ecoBtn: ["Abrir el Plan ECO ›", "Open Plan ECO ›"], liveLink: ["▶ Juego en grupo (proyector)", "▶ Group game (projector)"], planCardT: ["Sigue el Plan ECO", "Follow Plan ECO"], planCardD: ["Lee la Biblia cada día con el plan de lectura. Las preguntas salen de ahí.", "Read the Bible every day with the reading plan. The questions come from it."], howBtn: ["¿Cómo Se Juega?", "How To Play?"], howTitle: ["¿Cómo Se Juega?", "How To Play?"], moreModes: ["Más Modos", "More Modes"], myScrollsD: ["Los versículos que vas desenterrando cada semana", "The verses you uncover each week"], scrollsSub: ["Cada semana se desentierra un versículo sobre una de nuestras creencias. Cada día que logras 5 aciertos o más destapas un pedazo.", "Each week you dig up a verse about one of our beliefs. Each day you get 5 or more right, you uncover a piece."], chooseDig: ["Elige Tu Modo", "Choose Your Mode"], practiceH: ["Para practicar", "To practice"], replayT: ["Práctica", "Practice"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
+  quit: ["Salir", "Quit"], volverEco: ["‹ Volver al Plan ECO", "‹ Back to Plan ECO"], start: ["▶ Empieza A Excavar", "▶ Start Digging"], myScrolls: ["Mis Pergaminos", "My Scrolls"], ecoT: ["📖 ¿Qué es el Plan ECO?", "📖 What is Plan ECO?"], ecoP: ["Es un plan para leer la Biblia un poco cada día, con una lectura para cada día del año. Las preguntas de Tesoro Escondido salen de esa lectura: mientras más lees, más hondo excavas.", "It's a plan to read the Bible a little each day, with a reading for every day of the year. Tesoro Escondido's questions come from that reading: the more you read, the deeper you dig."], ecoBtn: ["Abrir el Plan ECO ›", "Open Plan ECO ›"], liveLink: ["▶ Juego en grupo (proyector)", "▶ Group game (projector)"], planCardT: ["Sigue el Plan ECO", "Follow Plan ECO"], planCardD: ["Lee la Biblia cada día con el plan de lectura. Las preguntas salen de ahí.", "Read the Bible every day with the reading plan. The questions come from it."], howBtn: ["¿Cómo Se Juega?", "How To Play?"], howTitle: ["¿Cómo Se Juega?", "How To Play?"], moreModes: ["Más Modos", "More Modes"], myScrollsD: ["Los versículos que vas desenterrando cada semana", "The verses you uncover each week"], scrollsSub: ["Cada semana se desentierra un versículo sobre una de nuestras creencias. Cada día que logras 5 aciertos o más destapas un pedazo.", "Each week you dig up a verse about one of our beliefs. Each day you get 5 or more right, you uncover a piece."], chooseDig: ["Elige Tu Modo", "Choose Your Mode"], practiceH: ["Para practicar", "To practice"], replayT: ["Práctica", "Practice"], copy: ["Copiar resultado", "Copy result"], review: ["Repaso de respuestas", "Answer review"], backHome: ["← Volver al inicio", "← Back to start"]
 };
 function applyLang() {
   document.documentElement.lang = isEN() ? "en" : "es";
@@ -1029,7 +1032,13 @@ function bgmStart() {
     ac(); const p = BGM.el.play(); if (p && p.catch) p.catch(() => {});
   } catch (e) {}
 }
-function bgmStop() { try { BGM.el && BGM.el.pause(); } catch (e) {} }
+function bgmStop() { BGM.vis = false; try { BGM.el && BGM.el.pause(); } catch (e) {} }
+/* Al salir del juego (otra pestaña, otra app o el Plan ECO) todo queda en silencio; al volver, sigue donde iba */
+function bgmHide() { try { if (BGM.el && !BGM.el.paused) { BGM.vis = true; BGM.el.pause(); } if (SND.ctx && SND.ctx.state === "running") SND.ctx.suspend(); } catch (e) {} }
+function bgmShow() { if (SND.ctx && soundOn()) ac(); if (BGM.vis) { BGM.vis = false; bgmStart(); } }
+document.addEventListener("visibilitychange", () => { if (document.hidden) bgmHide(); else bgmShow(); });
+window.addEventListener("pagehide", bgmHide);
+window.addEventListener("pageshow", e => { if (e.persisted) bgmShow(); });
 function bgmVol(v, secs) {
   if (!BGM.el) return;
   if (BGM.gain && SND.ctx) { const g = BGM.gain.gain, t = SND.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + (secs || .3)); }
@@ -1351,6 +1360,15 @@ function setLang(l) {
   }
 }
 $("langBtn").onclick = () => setLang(isEN() ? "es" : "en");
+/* Quien llega desde la app del Plan ECO (?de=plan) ve un botón para volver, y el juego abre en el mismo idioma */
+(function () {
+  const q = new URLSearchParams(location.search), l = q.get("lang"); let eco = q.get("de") === "plan";
+  try { if (eco) sessionStorage.setItem("desdeEco", "1"); else eco = sessionStorage.getItem("desdeEco") === "1"; } catch (e) {}
+  $("volverEco").hidden = !eco;
+  if ((l === "en" || l === "es") && l !== S.lang) setLang(l);
+  /* En la página real los enlaces al Plan ECO abren en la misma pestaña, así el botón «atrás» funciona */
+  if (window.top === window) document.querySelectorAll('a[href="https://planeco.online"]').forEach(a => a.removeAttribute("target"));
+})();
 
 /* ---------- Eventos ---------- */
 const dayLabel = (kind) => ({ k: kind, p: practice, d: today });
