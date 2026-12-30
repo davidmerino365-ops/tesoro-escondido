@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140d08">
+<title>Tesoro Escondido · En vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Nunito",system-ui,sans-serif;color:#fff;background:#140d08}
+body{background:linear-gradient(rgba(8,10,24,.25),rgba(8,6,4,.85)),url(img/amanecer.webp) center/cover fixed no-repeat;min-height:100svh}
+h1,h2{font-family:"Baloo 2","Nunito",sans-serif;margin:0;line-height:1.1}
+.scr{display:none;min-height:100svh;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));flex-direction:column}
+.scr.on{display:flex}
+.glass{background:rgba(14,10,6,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px}
+.gold{color:#ffe08a}
+.center{margin:auto 0;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2";font-weight:800;font-size:22px;margin-bottom:18px}
+.brand img{height:44px;image-rendering:pixelated}
+label{display:block;font-weight:800;color:#ffd76a;margin:14px 0 6px;font-size:15px}
+input{width:100%;border:0;border-radius:14px;padding:14px 16px;font:800 22px "Nunito",sans-serif;color:#2a1a10;background:rgba(255,255,255,.94)}
+input#code{letter-spacing:.2em;text-align:center;font-size:28px}
+.btn{width:100%;border:0;border-radius:16px;padding:16px;margin-top:18px;font:800 19px "Nunito",sans-serif;background:linear-gradient(135deg,#f6c445,#e09a12);color:#2a1a10;cursor:pointer}
+.btn:disabled{opacity:.5}
+.err{color:#ffb3a3;font-weight:700;min-height:1.3em;margin-top:10px;text-align:center}
+.bob{width:96px;image-rendering:pixelated;animation:bob 1.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.big{font-family:"Baloo 2";font-weight:800;font-size:30px}
+.muted{opacity:.8}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px}
+.pill{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:14px}
+.qtxt{font-family:"Baloo 2";font-weight:800;font-size:20px;line-height:1.2;margin-bottom:12px;text-align:center}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd76a,#f0b429);transition:width .25s linear}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:56svh}
+.grid button{border:0;border-radius:18px;color:#fff;font:800 18px/1.2 "Nunito",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer}
+.grid button i{font-style:normal;font-size:40px;line-height:1}
+.grid button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sent{width:120px;height:120px;border-radius:28px;margin:0 auto 16px;display:grid;place-items:center;font-size:60px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.res .mark{font-size:84px;line-height:1}
+.res.ok .mark{color:#7be38f}.res.no .mark{color:#ff8a75}
+.res .gain{font-family:"Baloo 2";font-weight:800;font-size:40px;color:#ffe08a}
+.res .tot{font-weight:800;font-size:18px;margin-top:8px}
+.endgem{width:120px;filter:drop-shadow(0 0 20px rgba(255,255,255,.7));animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.eco{display:block;margin-top:22px;text-decoration:none;color:#fff;text-align:left}
+.eco b{color:#ffe08a;font-family:"Baloo 2";font-size:19px;display:block}
+.eco small{opacity:.85;font-size:14px}
+.net{position:fixed;left:0;right:0;bottom:0;background:#8a2a1a;color:#fff;text-align:center;font-weight:800;padding:6px;font-size:14px;display:none}
+.net.on{display:block}
+</style>
+</head>
+<body>
+<section class="scr on" id="join">
+  <div class="center">
+    <div class="brand"><img src="img/nikopx_2.png" alt="">Tesoro Escondido · En vivo</div>
+    <form class="glass" id="fJoin" autocomplete="off">
+      <label for="code">Código de la sala · Room code</label>
+      <input id="code" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="12345">
+      <label for="name">Tu nombre · Your name</label>
+      <input id="name" maxlength="16" placeholder="Nombre">
+      <button class="btn" type="submit" id="btnJoin">Entrar · Join</button>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+</section>
+<section class="scr" id="wait">
+  <div class="center glass">
+    <img class="bob" id="waitNiko" src="img/nikopx_2.png" alt="">
+    <h2 class="big gold" id="waitT">¡Ya estás dentro!</h2>
+    <p class="muted" id="waitP">Mira la pantalla. El juego empieza pronto.</p>
+  </div>
+</section>
+<section class="scr" id="q">
+  <div class="top"><span class="pill" id="qNum">1 / 10</span><span class="pill" id="qMe"></span></div>
+  <div class="bar"><i id="qBar" style="width:100%"></i></div>
+  <div class="qtxt" id="qTxt"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="scr" id="sent">
+  <div class="center glass"><div class="sent" id="sentBox"></div><h2 class="big" id="sentT">¡Respuesta enviada!</h2><p class="muted" id="sentP">Espera a que todos contesten.</p></div>
+</section>
+<section class="scr" id="res">
+  <div class="center glass res" id="resBox"><div class="mark" id="resMark">✓</div><h2 class="big" id="resT"></h2><div class="gain" id="resGain"></div><div class="tot" id="resTot"></div><p class="muted" id="resOk"></p></div>
+</section>
+<section class="scr" id="end">
+  <div class="center glass">
+    <img class="endgem" id="endGem" src="img/gem_6.webp" alt="">
+    <h2 class="big gold" id="endT"></h2>
+    <div class="tot" id="endP" style="font-weight:800;font-size:18px;margin-top:6px"></div>
+    <a class="eco glass" href="https://planeco.online" target="_blank" rel="noopener"><b id="ecoT">📖 Sigue el Plan ECO</b><small id="ecoP">Las preguntas salen de la lectura diaria de la Biblia. Lee cada día y prepárate para el próximo juego.</small></a>
+    <a class="btn" href="./" style="display:block;text-decoration:none" id="playSolo">Jugar Tesoro Escondido</a>
+  </div>
+</section>
+<div class="net" id="net">Reconectando…</div>
+<script src="lib/mqtt.min.js"></script>
+<script src="vivo-comun.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let lang = "es";
+const T = (es, en) => lang === "en" ? en : es;
+const KEY = "tesoro-vivo-v1";
+let ME = {}; try { ME = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+if (!ME.id) ME.id = rid(8);
+function saveMe() { try { localStorage.setItem(KEY, JSON.stringify(ME)); } catch (e) {} }
+const P = { code: "", cli: null, n: -1, answered: -1, joined: false, timer: null, view: "" };
+const sala = (QS_.get("sala") || "").replace(/\D/g, "").slice(0, 5);
+$("code").value = sala || (ME.code || ""); $("name").value = ME.name || "";
+if (sala) setTimeout(() => $("name").focus(), 50);
+function show(id) { if (P.view === id) return; P.view = id; document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
+function send(m) { if (P.cli && P.cli.connected) P.cli.publish(TOPIC(P.code) + "/p", JSON.stringify(Object.assign({ id: ME.id }, m)), { qos: 1 }); }
+function join() { send({ t: "join", name: ME.name }); }
+$("fJoin").onsubmit = e => {
+  e.preventDefault();
+  const code = $("code").value.replace(/\D/g, ""), name = $("name").value.trim();
+  if (code.length !== 5) { $("err").textContent = "Escribe el código de 5 números · Enter the 5-digit code"; return; }
+  if (!name) { $("err").textContent = "Escribe tu nombre · Enter your name"; return; }
+  ME.name = name.slice(0, 16); ME.code = code; saveMe(); P.code = code; $("err").textContent = "Conectando… · Connecting…"; $("btnJoin").disabled = true;
+  let first = true, heard = false;
+  P.cli = connectMQ(code, onMsg, s => {
+    $("net").classList.toggle("on", s !== "on" && !first);
+    if (s === "on") { P.cli.subscribe(TOPIC(code) + "/h"); join(); if (first) { first = false; setTimeout(() => { if (!heard) { $("err").textContent = "No encontramos esa sala. Revisa el código. · Room not found. Check the code."; $("btnJoin").disabled = false; try { P.cli.end(true); } catch (e) {} } }, 6000); } }
+  });
+  P.heard = () => { heard = true; };
+};
+function onMsg(topic, m) {
+  if (P.heard) P.heard();
+  if (m.lang && m.lang !== lang) { lang = m.lang; document.documentElement.lang = lang; texts(); }
+  if (m.ids && !m.ids.includes(ME.id)) join();
+  if (m.t === "lobby") { show("wait"); }
+  else if (m.t === "q") {
+    if (m.got && m.got.includes(ME.id)) P.answered = m.n;
+    if (P.answered === m.n) { show("sent"); return; }
+    if (P.n !== m.n) { P.n = m.n; paintQ(m); }
+    show("q"); runTimer(m.left, m.secs);
+  } else if (m.t === "got" && m.id === ME.id) { P.answered = m.n; }
+  else if (m.t === "rev") { stopTimer(); paintRes(m); show("res"); }
+  else if (m.t === "end") { stopTimer(); paintEnd(m); show("end"); }
+  else if (m.t === "bye") { show("wait"); $("waitT").textContent = T("El juego terminó", "The game is over"); $("waitP").textContent = T("Si empieza otra partida, escanea el nuevo código.", "If a new game starts, scan the new code."); }
+}
+function texts() {
+  $("waitT").textContent = T("¡Ya estás dentro!", "You're in!"); $("waitP").textContent = T("Mira la pantalla. El juego empieza pronto.", "Watch the screen. The game starts soon.");
+  $("sentT").textContent = T("¡Respuesta enviada!", "Answer sent!"); $("sentP").textContent = T("Espera a que todos contesten.", "Wait for everyone to answer.");
+  $("ecoT").textContent = T("📖 Sigue el Plan ECO", "📖 Follow Plan ECO"); $("ecoP").textContent = T("Las preguntas salen de la lectura diaria de la Biblia. Lee cada día y prepárate para el próximo juego.", "The questions come from the daily Bible reading. Read every day and get ready for the next game.");
+  $("playSolo").textContent = T("Jugar Tesoro Escondido", "Play Tesoro Escondido"); $("net").textContent = T("Reconectando…", "Reconnecting…");
+}
+function paintQ(m) {
+  $("qNum").textContent = (m.n + 1) + " / " + m.total; $("qMe").textContent = ME.name; $("qTxt").textContent = m.txt;
+  $("grid").innerHTML = m.opts.map((o, k) => '<button style="background:' + COLORS[k] + '" data-k="' + k + '"><i>' + SHAPES[k] + "</i><span>" + esc(o) + "</span></button>").join("");
+  $("grid").querySelectorAll("button").forEach(b => b.onclick = () => {
+    if (P.answered === m.n) return; const k = +b.dataset.k; P.answered = m.n; send({ t: "ans", n: m.n, k });
+    if (navigator.vibrate) navigator.vibrate(40);
+    $("sentBox").style.background = COLORS[k]; $("sentBox").textContent = SHAPES[k]; show("sent");
+  });
+}
+function runTimer(left, secs) { stopTimer(); const end = Date.now() + left * 1000; const tick = () => { const l = Math.max(0, (end - Date.now()) / 1000); $("qBar").style.width = (l / secs * 100) + "%"; }; tick(); P.timer = setInterval(tick, 200); }
+function stopTimer() { clearInterval(P.timer); }
+function paintRes(m) {
+  const r = m.res[ME.id];
+  if (!r) { $("resBox").className = "center glass res"; $("resMark").textContent = "⏳"; $("resT").textContent = T("Entraste a mitad de pregunta", "You joined mid-question"); $("resGain").textContent = ""; $("resTot").textContent = T("Contesta en la siguiente.", "Answer the next one."); $("resOk").textContent = ""; return; }
+  const [ok, gain, pts, rank, ans] = r;
+  $("resBox").className = "center glass res " + (ok ? "ok" : "no");
+  $("resMark").textContent = ok ? "✓" : (ans < 0 ? "⌛" : "✗");
+  $("resT").textContent = ok ? T("¡Correcto!", "Correct!") : (ans < 0 ? T("Se acabó el tiempo", "Time's up") : T("Incorrecto", "Wrong"));
+  $("resGain").textContent = ok ? "+" + fmt(gain) + " m" : "";
+  $("resTot").textContent = T("Total: ", "Total: ") + fmt(pts) + " m · " + T("lugar ", "place ") + rank + T(" de ", " of ") + m.np;
+  $("resOk").textContent = ok ? "" : T("La respuesta era: ", "The answer was: ") + m.okTxt;
+}
+function paintEnd(m) {
+  const r = m.res[ME.id]; if (!r) { $("endT").textContent = T("¡Gracias por jugar!", "Thanks for playing!"); $("endP").textContent = ""; return; }
+  const [pts, rank, ok] = r, gem = rank === 1 ? 6 : rank === 2 ? 5 : rank === 3 ? 4 : Math.max(0, 3 - Math.floor((rank - 4) / Math.max(1, m.np / 4)));
+  $("endGem").src = "img/gem_" + gem + ".webp";
+  $("endT").textContent = rank <= 3 ? T("¡Lugar " + rank + "!", "Place " + rank + "!") : T("Terminaste en el lugar " + rank, "You finished in place " + rank);
+  $("endP").textContent = fmt(pts) + " m · " + ok + T(" de ", " of ") + m.total + T(" correctas", " correct");
+}
+texts();
+</script>
+</body>
+</html>
